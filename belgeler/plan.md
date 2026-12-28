@@ -12,10 +12,10 @@ Amaç: Herhangi bir okul öncesi öğretmeni kendi notunu girsin, an canlansın,
 ## 1. Aşama
 
 ### Canlandırma
-- [ ] 15-20 saniyelik sahne. Tekrarlar hızlı, asıl an yavaş.
-- [ ] Kamera önemli anda yaklaşır.
-- [ ] Notta yeri belli olmayan öğretmen sahnede durmaz.
-- [ ] Yanlış hareket bir cümleyle düzeltilir, yalnızca o hareket değişir.
+- [x] 15-20 saniyelik sahne. Tekrarlar hızlı, asıl an yavaş.
+- [x] Kamera önemli anda yaklaşır.
+- [x] Notta yeri belli olmayan öğretmen sahnede durmaz.
+- [x] Yanlış hareket bir cümleyle düzeltilir, yalnızca o hareket değişir. Gerçek Claude cevabıyla denenmedi.
 
 ### Pano
 - [ ] Fotoğraf yerinde canlanır ve biraz büyür.

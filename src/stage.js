@@ -46,6 +46,8 @@ export const still=(w,h,view,pts=[])=>{const R=G.R,keepV=cur,a=cam.aspect,pr=R.g
 export let cur={t:[0,.9,0],az:0,el:.2,w:6,h:3.6};export const orb={a:0,e:0,z:1};
 const _v=new T.Vector3(),_w=new T.Vector3();
 export const setCam=()=>{const a=cam.aspect,tan=Math.tan(cam.fov*PI/360),D=Math.max(cur.h/(2*tan),cur.w*(place=='foto'?1:a<1?.8:a<1.45?.93:1)/(2*tan*a))*orb.z,az=cur.az+orb.a,el=clamp(cur.el+orb.e,.03,1.3);_v.set(cur.t[0]+Math.sin(az)*Math.cos(el)*D,cur.t[1]+Math.sin(el)*D,cur.t[2]+Math.cos(az)*Math.cos(el)*D);_w.set(...cur.t);stg.updateMatrixWorld(true);cam.position.copy(stg.localToWorld(_v));cam.lookAt(stg.localToWorld(_w));G.dirty=Math.max(G.dirty,1)};
+/* the director moves the camera a little every frame */
+export const camTo=v=>{run++;cur=v;setCam()};export const halfWidth=()=>{const tan=Math.tan(cam.fov*PI/360);return cam.position.distanceTo(stg.localToWorld(_w.set(...cur.t)))*tan*cam.aspect};
 let run=0;export const cut=v=>{run++;cur={...v,t:[...v.t]};orb.a=orb.e=0;orb.z=1;setCam()};
 export const fly=(v,ms=1100)=>{const me=++run,a={...cur,t:[...cur.t]},o=[orb.a,orb.e,orb.z];if(clock.skip||calm){cut(v);return Promise.resolve()}return tween(ms,k=>{if(me!=run)return;const l=(p,q)=>p+(q-p)*k;cur={t:a.t.map((x,i)=>l(x,v.t[i])),az:l(a.az,v.az),el:l(a.el,v.el),w:l(a.w,v.w),h:l(a.h,v.h)};orb.a=o[0]*(1-k);orb.e=o[1]*(1-k);orb.z=l(o[2],1);setCam()})};
 

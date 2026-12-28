@@ -20,6 +20,30 @@ Yalnızca şu biçimde JSON döndür: {"yorum":["nottaki sözün aynısı"],"sor
 "y":1 yalnızca yorum sorusunda bulunur.`,{signal});
  const a=ac(r,m)||{};return{yorum:dizi(a.yorum).map(String).filter(x=>bul(not,x)).slice(0,3),sorular:dizi(a.sorular).filter(q=>q&&typeof q=='object').slice(0,3).map(q=>({s:String(q.s||'').slice(0,160),y:q.y?1:0,...(Array.isArray(q.sec)&&q.sec.length?{sec:q.sec.slice(0,4).map(x=>String(x).slice(0,60)),c:[]}:{yaz:''})})).filter(q=>q.s)}};
 const YAP=`yuru(kime?), kos(kime?), otur, kalk, egil, zipla(n), sek(n), don, dans, denge, dus, bak(kime|nesne), incele(nesne), goster(kime|nesne), dinle(kime), dusun, bekle(kime?), gul, agla, kas_cat, kol_bagla, yuz_kapat, kulak_kapat, ayak_vur, evet, hayir, soyle(soz,kime?,nasil?), cagir(soz,kime), fisilda(soz,kime), el_kaldir, el_salla, alkisla, sevin, ver(nesne,kime), al(nesne,kime?), iste(nesne,kime), vermez(kime), cek(nesne,kime), it(kime|nesne), sarilmak(kime), el_tut(kime), cak(kime), yardim(kime), tut(nesne), getir(nesne), koy(nesne), tasi(nesne,kime?), birak, kule_yap(n), yikilir(n), alta_koy, ayakta_kalir, diz(nesne,n,nasil), say(nesne,n,sayilar?), dagit(nesne,n), topla(nesne), dagitir(nesne), ciz(resim), boya(resim,renk?), karistir(renkler,sonuc), kes, yapistir, oku(nesne), sayfa, at(nesne,kime?,n?), yuvarla(nesne,kime?), tekmele(nesne), sirayla(kime,n), cal(nesne,nasil), ye, ic(nesne), dok(nesne), sula(nesne), giy(nesne), ac(nesne), tak(nesne,n), uymaz, sur(nesne), saklan, siraya, ort(nesne, kime|neyi: üstünü örter), ip_atla(n, kime: ipi çeviren), sarki(soz?), yika(el yıkar), sil(nesne), kay(kaydıraktan), uyu, emekle`;
+const adan=s=>{const k=KIDS.find(k=>k.ad==String(s||'').trim());return k?k.id:/öğretmen/i.test(String(s||''))?'ogretmen':null};
+/* a step stays only if the movement exists and its words stand in the note or in an answer */
+const adimSuz=(L,o,red=()=>{})=>{const T=[o.not,...o.sorular.map(cevap)].join(' | '),n=nz(T);return dizi(L).filter(x=>x&&typeof x=='object').map(x=>({...x,kim:adan(x.kim)||o.cocuk,kime:x.kime?adan(x.kime)||x.kime:undefined,alinti:String(x.alinti||''),satir:Math.max(0,Math.min(o.gorulen.length-1,+x.satir||0)),n:x.n?Math.max(1,Math.min(10,+x.n||1)):undefined})).filter(x=>{const ok=DO[x.yap]&&bul(T,x.alinti)&&(!x.soz||n.includes(nz(x.soz)));ok||red();return ok})};
+const ALANLAR='Parantezdeki alanları "kime","neyi","nesne","n","soz","nasil","renkler","sonuc","resim","sayilar" adlarıyla ver. "resim" şunlardan biri: agac, cicek, ev, gunes, insan, aile, araba, hayvan, gokkusagi, kalp, karalama.';
+/* the teacher says in one sentence what really happened; only that movement changes */
+export const duzeltAI=async(ask,o,i,soz,signal)=>{const ids=o.ids||[...new Set([o.cocuk,...o.sahne.kisiler.map(k=>k.id||k)])].filter(x=>x!='ogretmen'),m=maske(ids,[o.not,soz].join(' ')),ad=x=>x=='ogretmen'?'Öğretmen':m[x]||x;
+ const goster=s=>JSON.stringify({kim:ad(s.kim),yap:s.yap,...(s.kime?{kime:ad(s.kime)}:{}),...(s.nesne?{nesne:s.nesne}:{}),...(s.n?{n:s.n}:{}),...(s.soz?{soz:gizle(s.soz,m)}:{}),alinti:gizle(s.alinti,m),satir:s.satir});
+ const r=await ask.json(`Öğretmen, gözlem notundan hazırlanan kısa 3B canlandırmada bir hareketin yanlış olduğunu söylüyor. Yalnızca o hareketi düzelt.
+${KURAL}
+Çocuklar: ${ids.map(ad).join(', ')}. Öğretmen sahnede "Öğretmen" adıyla geçer.
+<not>${temiz(gizle(o.not,m))}</not>
+<cevaplar>${temiz(gizle(o.sorular.map(cevap).filter(Boolean).join(' | '),m))}</cevaplar>
+<kayit>${o.gorulen.map((x,j)=>j+': '+temiz(gizle(x,m))).join('\n')}</kayit>
+<hareketler>${o.sahne.adimlar.map((s,j)=>(j+1)+'. '+goster(s)).join('\n')}</hareketler>
+Yanlış olan: ${i+1}. hareket.
+<ogretmenin_duzeltmesi>${temiz(gizle(soz,m))}</ogretmenin_duzeltmesi>
+Şu JSON'u döndür, başka metin yazma:
+{"adimlar":[{"kim":"ad","yap":"...","alinti":"...","satir":0}],"satirlar":[[0,"düzeltilmiş kayıt cümlesi"]]}
+adimlar: yanlış hareketin yerine gelecek 1-3 hareket. Öğretmen "önce" ya da "sonra" bir şey olduğunu söylüyorsa eski hareketi de doğru sırayla koru. Hareket hiç olmadıysa boş dizi ver. Öbür hareketleri yazma.
+"yap" yalnızca şunlardan biri: ${YAP}. ${ALANLAR}
+Her adımda "alinti", öğretmenin düzeltmesinden ya da nottan aynen kopyalanmış 1-6 sözcük olmalı.
+satirlar: düzeltmeyle yanlış kalan kayıt cümlelerinin yenisi. Gerekmiyorsa boş dizi ver.`,{signal});
+ const a=ac(r,m)||{},say=dizi(a.adimlar).length,q={...o,sorular:[...o.sorular,{s:'Düzeltme',yaz:soz,duz:1}]},yeni=adimSuz(a.adimlar,q).slice(0,3);if(say&&!yeni.length)throw{code:'duzelt'};const n=nz([o.not,...q.sorular.map(cevap)].join(' '));
+ return{adimlar:yeni,satirlar:dizi(a.satirlar).filter(x=>Array.isArray(x)&&o.gorulen[+x[0]]&&x[1]&&tirnak(String(x[1])).every(t=>n.includes(nz(t)))).map(x=>[+x[0],String(x[1]).slice(0,220)])}};
 export const kayitAI=async(ask,o,ids,signal,onText)=>{const m=maske(ids,o.not),ad=i=>m[i]||'';const kodlar=KOD.map(k=>k[0]+' '+k[1]).join('\n');const qa=o.sorular.filter(q=>cevap(q)).map(q=>`<cevap soru="${temiz(gizle(q.s,m)).replace(/"/g,"'")}">${temiz(gizle(cevap(q),m))}</cevap>`).join('\n');
  const r=await ask.json(`Sen okul öncesi öğretmeninin gözlem kaydını ve bu kaydın kısa bir 3B canlandırmasını hazırlayan bir yardımcısın. Çocuklar 60-72 aylık.
 ${KURAL}
@@ -39,16 +63,17 @@ kodlar: en çok 3, yalnızca şu listeden, kanıtı en açık olan önce gelsin:
 ${kodlar}
 sahne.yer: hali (halı, blok ve oyun köşesi), masa (yemek ya da etkinlik masası), resim (boya sehpası), kitap (kitap köşesi), kapi (sıra, kapı önü), bahce.
 esyalar: bloklar, top, kitap, yaprak, taş, peçete, tabak, bardak, davul, yapboz, araba, ayıcık, kutu, sepet, saksı, sulama kabı, çember, makas, hamur, mont, ip, örtü, elma, ayakkabı, çanta, şapka, sandalye, kova, dal, kağıt, kalem, bez, resim, boya kabı. Listede olmayan nesnenin Türkçe adını yazabilirsin. Baştan birinin elindeyse {"ad":"top","kimde":"ad"} yaz, çoksa {"ad":"tabak","n":5}.
-adimlar: 3-8 adım, notun sırasıyla. "yap" yalnızca şunlardan biri: ${YAP}. Parantezdeki alanları "kime","neyi","nesne","n","soz","nasil","renkler","sonuc","resim","sayilar" adlarıyla ver. "resim" şunlardan biri: agac, cicek, ev, gunes, insan, aile, araba, hayvan, gokkusagi, kalp, karalama.
+adimlar: 3-8 adım, notun sırasıyla. "yap" yalnızca şunlardan biri: ${YAP}. ${ALANLAR}
+Öğretmen yalnızca notta bir şey yapıyorsa ya da çocuk ona yöneliyorsa sahneye girer.
 Her adımda "alinti", nottan ya da cevaptan aynen kopyalanmış 1-6 sözcük olmalı. "satir", adımın gorulen dizisindeki sırası (0'dan başlar). Tek bir önemli adıma "dur":1 ekle, tahmin sorusu ondan önce sorulur. Notta olmayan hareket ekleme. "soz" yalnızca öğretmenin yazdığı sözdür.
 Başka bir nottan örnek: not "ada blokla kule yaptı 2 kere yıkıldı altına geniş blok koydu oldu dedi" ise
 "gorulen":["Ada bloklarla kule yaptı.","Kule iki kez yıkıldı.","Alta geniş bir blok koydu ve “Oldu.” dedi."],
 "sahne":{"yer":"hali","kisiler":["Ada"],"esyalar":["bloklar"],"adimlar":[{"kim":"Ada","yap":"kule_yap","alinti":"kule yaptı","satir":0},{"kim":"Ada","yap":"yikilir","n":2,"alinti":"2 kere yıkıldı","satir":1},{"kim":"Ada","yap":"alta_koy","alinti":"altına geniş blok koydu","satir":2,"dur":1},{"kim":"Ada","yap":"soyle","soz":"Oldu.","alinti":"oldu dedi","satir":2}]},"kareler":[0,2,3]`,{signal,onText});
- const a=ac(r,m)||{},T=[o.not,...o.sorular.map(cevap)].join(' | '),n=nz(T);let at=0;const adan=s=>{const k=KIDS.find(k=>k.ad==String(s||'').trim());return k?k.id:/öğretmen/i.test(String(s||''))?'ogretmen':null};
+ const a=ac(r,m)||{},T=[o.not,...o.sorular.map(cevap)].join(' | '),n=nz(T);let at=0;
  o.gorulen=dizi(a.gorulen).map(String).filter(x=>{const ok=tirnak(x).every(q=>n.includes(nz(q)));ok||at++;return ok}).slice(0,6);o.olabilir=String(a.olabilir||'').replace(/\s*Bu,? (yalnızca |sadece )?tek (bir )?gözlem\p{L}*\.?/giu,'').trim()||'Bunun ne anlama geldiğini görmek için birkaç gözlem daha gerekli olabilir.';o.sonra=String(a.sonra||'');o.tahmin=adsizla(a.tahmin||'Sence şimdi ne oldu?',o.cocuk,'eba');
  o.kodlar=dizi(a.kodlar).map(k=>Array.isArray(k)?k:[k?.kod||k,k?.kanit||'']).map(k=>[String(k[0]||'').replace(/\.$/,'').trim(),String(k[1]||'')]).filter(([c])=>KOD.some(k=>k[0]==c)||(at++,false)).slice(0,3);
  const s=a.sahne||{};const kis=[...new Set(dizi(s.kisiler).map(x=>adan(x?.ad||x)).filter(Boolean))].filter(i=>i=='ogretmen'||ids.includes(i));if(!kis.includes(o.cocuk))kis.unshift(o.cocuk);
- const adim=dizi(s.adimlar).filter(x=>x&&typeof x=='object').map(x=>({...x,kim:adan(x.kim)||o.cocuk,kime:x.kime?adan(x.kime)||x.kime:undefined,alinti:String(x.alinti||''),satir:Math.max(0,Math.min(o.gorulen.length-1,+x.satir||0)),n:x.n?Math.max(1,Math.min(10,+x.n||1)):undefined})).filter(x=>{const ok=DO[x.yap]&&bul(T,x.alinti)&&(!x.soz||n.includes(nz(x.soz)));ok||at++;return ok}).slice(0,9);
+ const adim=adimSuz(s.adimlar,o,()=>at++).slice(0,9);
  for(const x of adim){for(const k of[x.kim,x.kime])if(k&&(k=='ogretmen'||KIDS.some(q=>q.id==k))&&!kis.includes(k))kis.push(k)}if(!adim.length)throw{code:'bos'};if(!adim.some(x=>x.dur)&&adim.length>1)adim[Math.floor(adim.length/2)].dur=1;
  const yer=['hali','masa','resim','kitap','kapi','bahce'].includes(s.yer)?s.yer:'hali';o.sahne={yer,kisiler:kis.slice(0,5).map(id=>({id})),esyalar:dizi(s.esyalar).filter(Boolean).map(e=>typeof e=='string'?{ad:e}:{...e,kimde:e.kimde?adan(e.kimde):undefined}).filter(e=>e&&e.ad).slice(0,5),adimlar:adim};o.atilan=at;o.canli=1;
  const KOTU=new Set(['it','agla','dus','cek','vermez','kas_cat','kol_bagla','ayak_vur','yuz_kapat','hayir']),es=new Map();{let j=0;dizi(s.adimlar).forEach((x,i)=>{if(j<adim.length&&adim[j].yap==x?.yap&&adim[j].alinti==String(x.alinti||'')){es.set(i,j);j++}})}const N=adim.length,d=adim.findIndex(x=>x.dur),sec=[...new Set((Array.isArray(a.kareler)?a.kareler:[]).map(i=>es.get(+i)).filter(i=>i!=null&&!KOTU.has(adim[i].yap)))].sort((x,y)=>x-y).slice(0,4);o.kareler=sec.length>1?sec:N<4?adim.map((_,i)=>i):[...new Set([0,Math.max(1,d-1),d<0?2:d,N-1])].sort((x,y)=>x-y);return o};
