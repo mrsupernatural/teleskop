@@ -35,6 +35,10 @@ export const denetle=o=>{const t=tumu(o),n=nz(t),L=[],ek=(ok,m)=>L.push([ok,m]);
  ek(q.every(x=>n.includes(nz(x))),q.length?'Tırnak içindeki söz sizin yazdığınız söz.':'Kayıtta tırnaklı söz yok, çünkü siz yazmadınız.');
  ek(o.sahne.adimlar.every(a=>bul(t,a.alinti)),'Sahnedeki her hareketin notunuzda karşılığı var.');
  ek(!o.gorulen.some(x=>YARGI.test(kucuk(x))),'Yorum ve yargı sözleri kayda girmedi.');
- ek(o.kodlar.every(([c])=>kod(c)),'Kodlar 60-72 ay listesinden.');
+ {const siz=o.kodlar.filter(k=>k[3]=='o'&&k[2]!==0).length;ek(o.kodlar.every(k=>kod(k[0])||k[3]=='o'),siz?`${siz} kodu siz eklediniz, öbürleri 60-72 ay listesinden.`:'Kodlar 60-72 ay listesinden.')}
  if(o.atilan)ek(true,`Notta karşılığı bulunmayan ${o.atilan} parça çıkarıldı.`);return L};
 export {KOD};
+/* finding a code by its number, its area or a word in any form: "sayma" also finds "sayar" */
+const sade=s=>nz(String(s).replace(/[./]/g,' ')).replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ç/g,'c').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[âî]/g,m=>m=='â'?'a':'i');
+export const kodAra=(q,alan,adlar)=>{const L=alan?KOD.filter(k=>k[2]==alan):KOD,w=sade(q).split(' ').filter(Boolean),c=sade(q).replace(/ /g,'');if(!w.length)return alan?L:[];
+ const ara=hep=>L.map(k=>{const ks=sade(k[0]).replace(/ /g,'');if(/\d/.test(c)&&ks.startsWith(c)||/^[a-z]{2,5}$/.test(c)&&ks.replace(/\d.*/,'')==c)return[100-ks.length,k];const T=sade(k[1]+' '+(adlar[k[2]]||'')).split(' ');let p=/\.[a-zçğıöşü]$/.test(k[0])?.12:0;for(const x of w){const en=Math.max(0,...T.map(t=>{let n=0;while(n<x.length&&n<t.length&&x[n]==t[n])n++;return n}));if(en<Math.min(x.length,Math.max(3,x.length-2))){if(hep)return null;continue}p+=en/x.length+(T.includes(x)?.5:0)}return p>.2?[p,k]:null}).filter(Boolean).sort((a,b)=>b[0]-a[0]).map(x=>x[1]),r=ara(1);return r.length?r:ara(0)};

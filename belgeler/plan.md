@@ -29,6 +29,7 @@ Amaç: Herhangi bir okul öncesi öğretmeni kendi notunu girsin, an canlansın,
 - [ ] A4 çıktı portfolyo sayfası olur.
 
 ### Not
+- [x] Öğretmen TYMM kodu ekler: arama, alan seçme ya da elle yazma. Eklediği kodu bir gözleme bağlar.
 - [ ] "Siz ne yaptınız?" sorusu.
 - [ ] Kod listesi MEB'in 14 Eylül 2026 tarihli programından yeniden kurulur. Şimdiki liste plan dosyalarından çıktı ve eksik.
 
@@ -38,6 +39,12 @@ Amaç: Herhangi bir okul öncesi öğretmeni kendi notunu girsin, an canlansın,
 - Ses.
 - Birkaç oyun kalıbı.
 - Öğretmenin kendi sınıfı ve notların saklanması. Okul izni ve KVKK netleşmeden başlanmaz.
+
+## 28 Aralık değerlendirmesinden çıkanlar
+
+- [ ] Ana ekran ne işe yaradığını söylesin: not yaz, panon hazır olsun.
+- [ ] Harita, A4, video, EBA ve rapor ikinci planda dursun, ilk yol tek olsun: not, sahne, pano.
+- [ ] Not yazmaktan panoya kadar geçen süre ölçülsün.
 
 ## Bilmediklerimiz
 

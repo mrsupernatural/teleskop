@@ -4,6 +4,9 @@ export {KOD};
 export const ALAN=[['tr','Türkçe'],['mat','Matematik'],['fen','Fen'],['sos','Sosyal'],['san','Sanat'],['muz','Müzik'],['har','Hareket ve sağlık'],['sd','Sosyal-duygusal']];
 export const alanAd=k=>(ALAN.find(a=>a[0]==k)||[])[1]||({e:'Eğilim',d:'Değer',ob:'Okuryazarlık'})[k]||'';
 export const kod=c=>KOD.find(k=>k[0]==c);
+/* a teacher may also write a code that is not in the list: [code, basis, on, 'o', wording] */
+export const kodYazi=k=>kod(k[0])?.[1]||k[4]||'';
+export const KODALAN=[...ALAN.slice(0,7),['sd','Sosyal-duygusal'],['e','Eğilimler'],['d','Değerler'],['ob','Okuryazarlık']];
 export const SINIF='Kırlangıçlar Sınıfı';
 export const GECMIS=[
  ['deniz','3 Aralık','tr','Hikâyenin sonunu kendi cümlesiyle anlattı.'],['deniz','9 Aralık','mat','Yapbozun son parçası uymayınca parçayı çevirip yeniden denedi.'],['deniz','15 Aralık','har','Çizgiden çıkınca başa döndü, sonuna kadar yürüdü.'],['deniz','22 Aralık','sd','Sırası gelene kadar elini kaldırıp bekledi.'],

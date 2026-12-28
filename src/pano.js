@@ -1,5 +1,5 @@
 /* the A4 sheet, drawn once on a canvas so that the preview and the printed page are the same */
-import {kod} from './veri.js';import {drawSymbol} from './doll.js';import {adVar,noktali} from './kural.js';
+import {kodYazi} from './veri.js';import {drawSymbol} from './doll.js';import {adVar,noktali} from './kural.js';
 const W=1654,H=2339,INK='#1f3aa8',TX='#1b2336',HI='#ffe45c';
 const sar=(g,t,w)=>{const L=[];let c='';for(const k of String(t).split(/\s+/)){const y=c?c+' '+k:k;if(g.measureText(y).width>w&&c){L.push(c);c=k}else c=y}c&&L.push(c);return L};
 const yaz=(g,t,x,y,w,lh,most=9)=>{const L=sar(g,t,w).slice(0,most);L.forEach((l,i)=>g.fillText(l,x,y+i*lh));return y+L.length*lh};
@@ -24,11 +24,11 @@ export const ciz=async(o,kare,{tarih,sym,sinif})=>{await fontlar();const c=docum
  kare.forEach((k,i)=>{const[dx,dy,fw,fh]=yer[i],X=M+dx,Y=y+dy;g.fillStyle='#fff';g.fillRect(X-9,Y-9,fw+18,fh+ch+9);g.drawImage(k.resim,X,Y,fw,fh);ustune(g,k.resim,X,Y,fw,fh);g.strokeStyle=INK;g.lineWidth=5;g.strokeRect(X-9,Y-9,fw+18,fh+ch+9);g.font=F(400,43,'Kalam');g.fillStyle=TX;let t=k.yazi;while(g.measureText(t).width>fw-90&&t.length>6)t=t.slice(0,-2).trimEnd()+'…';const tw=g.measureText(t).width;g.fillStyle=HI;g.fillRect(X+66,Y+fh+30,tw+12,26);g.fillStyle=INK;g.font=F(800,38);g.fillText(String(i+1),X+16,Y+fh+53);g.font=F(400,43,'Kalam');g.fillText(t,X+72,Y+fh+54)});
  {const z=yer.at(-1);y+=z[1]+z[3]+ch+44+14}
  /* the child's words, then what was seen and what it may mean: the largest letters that fit */
- const gor=o.pg||o.gorulen.join(' '),ol=(o.po||o.olabilir)+' Bu tek bir gözlem.',k=kod(o.kodlar[0]?.[0]),q=[...o.gorulen.join(' ').matchAll(/“([^”]+)”/g)].map(m=>m[1]).filter(x=>!adVar(x))[0],cw=(IW-56)/2,son=H-88-46-y;
- const say=(t,f,w)=>{g.font=f;return sar(g,t,w).length},boy=(fs,qs)=>(qs?say('“'+q+'”',F(700,qs,'Kalam'),IW)*qs*1.05+qs*.18:0)+92+Math.max(say(gor,F(420,fs),cw)*fs*1.42,say(ol,F(420,fs),cw)*fs*1.42+(k?10+say(k[0]+'. '+k[1],F(600,25),cw)*34:0));
+ const gor=o.pg||o.gorulen.join(' '),ol=(o.po||o.olabilir)+' Bu tek bir gözlem.',kl=o.kodlar.slice(0,3).map(k=>k[0]+'. '+kodYazi(k)),q=[...o.gorulen.join(' ').matchAll(/“([^”]+)”/g)].map(m=>m[1]).filter(x=>!adVar(x))[0],cw=(IW-56)/2,son=H-88-46-y;
+ const say=(t,f,w)=>{g.font=f;return sar(g,t,w).length},boy=(fs,qs)=>(qs?say('“'+q+'”',F(700,qs,'Kalam'),IW)*qs*1.05+qs*.18:0)+92+Math.max(say(gor,F(420,fs),cw)*fs*1.42,say(ol,F(420,fs),cw)*fs*1.42+(kl.length?10+kl.reduce((n,t)=>n+say(t,F(600,25),cw)*34+4,0):0));
  let fs=28,qs=0;for(const[a,b]of[[40,q?104:0],[38,q?92:0],[36,q?84:0],[34,q?76:0],[32,q?72:0],[34,0],[31,0],[28,0]])if(boy(a,b)<=son){fs=a;qs=b;break}
  const bos=Math.max(0,son-boy(fs,qs));y+=Math.min(34,bos*.16);if(qs){g.font=F(700,qs,'Kalam');g.fillStyle=INK;y=yaz(g,'“'+q+'”',M,y+qs*.8,IW,qs*1.05,2)-qs*.62+Math.min(26,bos*.12)}
- const ty=y+38;g.fillStyle=INK;g.font=F(800,38);g.fillText('Ne gördüm',M,ty);g.fillText('Ne anlama gelebilir',M+cw+56,ty);g.fillStyle=TX;g.font=F(420,fs);yaz(g,gor,M,ty+20+fs,cw,fs*1.42,9);const e2=yaz(g,ol,M+cw+56,ty+20+fs,cw,fs*1.42,8);if(k){g.font=F(600,25);g.fillStyle='#56607a';yaz(g,k[0]+'. '+k[1],M+cw+56,e2+6,cw,34,3)}
+ const ty=y+38;g.fillStyle=INK;g.font=F(800,38);g.fillText('Ne gördüm',M,ty);g.fillText('Ne anlama gelebilir',M+cw+56,ty);g.fillStyle=TX;g.font=F(420,fs);yaz(g,gor,M,ty+20+fs,cw,fs*1.42,9);const e2=yaz(g,ol,M+cw+56,ty+20+fs,cw,fs*1.42,8);{let ey=e2+6;g.fillStyle='#56607a';for(const t of kl){g.font=F(600,25);ey=yaz(g,t,M+cw+56,ey,cw,34,3)+4}}
  g.fillStyle='#fff';g.fillRect(0,H-86,W,86);g.fillStyle=INK;g.fillRect(0,H-88,W,5);g.font=F(550,26);g.fillText(`${sinif}, ${tarih}. Temsilî canlandırma, öğretmenin onayladığı kayıttan.`,M,H-34);g.textAlign='right';g.font=F(850,34);g.fillText('Görünür',W-M,H-32);g.textAlign='left';return c};
 /* one picture on one A4 page */
 export const pdf=c=>{const b=atob(c.toDataURL('image/jpeg',.92).split(',')[1]),img=new Uint8Array(b.length);for(let i=0;i<b.length;i++)img[i]=b.charCodeAt(i);const e=new TextEncoder(),P=[],off=[];let len=0;const add=x=>{const u=typeof x=='string'?e.encode(x):x;P.push(u);len+=u.length},obj=(n,h,s)=>{off[n]=len;add(`${n} 0 obj\n${h}\n`);if(s){add('stream\n');add(s);add('\nendstream\n')}add('endobj\n')};
