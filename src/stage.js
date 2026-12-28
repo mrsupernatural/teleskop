@@ -45,7 +45,7 @@ export const still=(w,h,view,pts=[])=>{const R=G.R,keepV=cur,a=cam.aspect,pr=R.g
 /* ---- camera, always given in the coordinates of the current place ---- */
 export let cur={t:[0,.9,0],az:0,el:.2,w:6,h:3.6};export const orb={a:0,e:0,z:1};
 const _v=new T.Vector3(),_w=new T.Vector3();
-export const setCam=()=>{const a=cam.aspect,tan=Math.tan(cam.fov*PI/360),D=Math.max(cur.h/(2*tan),cur.w*(place=='foto'?1:a<1?.8:a<1.45?.93:1)/(2*tan*a))*orb.z,az=cur.az+orb.a,el=clamp(cur.el+orb.e,.03,1.3);_v.set(cur.t[0]+Math.sin(az)*Math.cos(el)*D,cur.t[1]+Math.sin(el)*D,cur.t[2]+Math.cos(az)*Math.cos(el)*D);_w.set(...cur.t);stg.updateMatrixWorld(true);cam.position.copy(stg.localToWorld(_v));cam.lookAt(stg.localToWorld(_w));G.dirty=Math.max(G.dirty,1)};
+export const setCam=()=>{const a=cam.aspect,tan=Math.tan(cam.fov*PI/360),D=Math.max(cur.h/(2*tan),cur.w*(place?.startsWith('foto')?1:a<1?.8:a<1.45?.93:1)/(2*tan*a))*orb.z,az=cur.az+orb.a,el=clamp(cur.el+orb.e,.03,1.3);_v.set(cur.t[0]+Math.sin(az)*Math.cos(el)*D,cur.t[1]+Math.sin(el)*D,cur.t[2]+Math.cos(az)*Math.cos(el)*D);_w.set(...cur.t);stg.updateMatrixWorld(true);cam.position.copy(stg.localToWorld(_v));cam.lookAt(stg.localToWorld(_w));G.dirty=Math.max(G.dirty,1)};
 /* the director moves the camera a little every frame */
 export const camTo=v=>{run++;cur=v;setCam()};export const halfWidth=()=>{const tan=Math.tan(cam.fov*PI/360);return cam.position.distanceTo(stg.localToWorld(_w.set(...cur.t)))*tan*cam.aspect};
 let run=0;export const cut=v=>{run++;cur={...v,t:[...v.t]};orb.a=orb.e=0;orb.z=1;setCam()};
@@ -55,6 +55,7 @@ export const fly=(v,ms=1100)=>{const me=++run,a={...cur,t:[...cur.t]},o=[orb.a,o
 const sets={};
 const kidChair=(x,z,r,c,P)=>{const k=new T.Group();k.position.set(x,0,z);k.rotation.y=r;P.add(k);const m=gloss(c,{roughness:.45,clearcoat:.3});box(.56,.07,.5,m,[0,.3,0],k,.03);const bk=box(.54,.34,.06,m,[0,.62,-.25],k,.028,{r:[-.12,0,0]});[[-.21,-.19],[.21,-.19],[-.21,.19],[.21,.19]].forEach(([a,b])=>cyl(.03,.024,.3,wood('#c99258'),[a,.15,b],k,12,{r:[b>0?-.08:.08,0,a>0?.08:-.08]}));[-.18,.18].forEach(a=>cyl(.022,.022,.28,wood('#c99258'),[a,.42,-.235],k,10));blob(.9,.9,[x,.012,z],P)};
 const build={
+ fotob(P){const w=wood('#c98f55');for(const[U,z,y,h]of[[9.6,-.35,.275,.24],[9.6,-1.2,.62,.58]]){box(U,.085,.62,w,[-.3,y,z],P,.03);[-U/2+.3,-U/6,U/6,U/2-.3].forEach(x=>box(.09,h,.5,w,[x-.3,h/2,z],P,.02));blob(U+.6,1.3,[-.3,.012,z],P)}},
  foto(P){const w=wood('#c98f55');box(4.95,.085,.62,w,[-.28,.275,-.95],P,.03);[-2.35,-.28,1.8].forEach(x=>box(.09,.24,.5,w,[x,.12,-.95],P,.02));box(4.4,.07,.06,w,[-.28,.12,-.95],P,.02);blob(5.6,1.3,[-.28,.012,-.95],P)},
  hali(P){const B=new T.Group();B.position.set(-.1,0,-2.75);P.add(B);const w='#dcbf95';box(5.2,.09,.72,wood(w),[0,.07,0],B,.03);box(5.2,.09,.72,wood(w),[0,.56,0],B,.03);box(5.3,.1,.78,wood(w),[0,1.05,0],B,.03);mesh(new T.BoxGeometry(5.1,1,.05),wood('#cfa066'),[0,.55,-.32],B);[-2.58,-.86,.86,2.58].forEach(x=>box(.09,1.05,.72,wood(w),[x,.55,0],B,.03));
   [[-2.2,.61,.3,COL.red],[-1.85,.61,.3,COL.yellow],[-2.02,.91,.0,COL.blue],[-1.35,.61,.26,COL.green],[-.4,.12,.3,COL.orange],[-.02,.12,.3,COL.purple],[.4,.12,.26,COL.lime],[-.2,.42,.0,COL.pink]].forEach(([x,y,s,c])=>{if(s)box(s,s,s,wood(c),[x,y+s/2,.04],B,.035,{r:[0,rnd()*.4-.2,0]})});
@@ -86,7 +87,8 @@ export const PLACES={
  kitap:{o:[-10.6,0,4.2],az:1.12,g:'room',cam:{t:[.1,.82,0],az:0,el:.17,w:5,h:2.85}},
  kapi:{o:[-7.3,0,-6.9],az:.1,g:'room',cam:{t:[0,.95,0],az:0,el:.2,w:6.2,h:3.4}},
  bahce:{o:[90,0,0],az:0,g:'garden',cam:{t:[0,.95,0],az:0,el:.17,w:5.8,h:3.25}},
- foto:{o:[-1.2,.13,4.2],az:.05,g:'room',cam:{t:[.08,1.02,-.1],az:0,el:.12,w:7,h:3.55}}};
+ foto:{o:[-1.2,.13,4.2],az:.05,g:'room',cam:{t:[.08,1.02,-.1],az:0,el:.12,w:7,h:3.55}},
+ fotob:{o:[-1.2,.13,4.2],az:.05,g:'room',cam:{t:[.18,1.16,-.2],az:0,el:.13,w:11,h:4.4}}};
 export let place=null;
 export const go=name=>{const p=PLACES[name]||PLACES.hali;place=name;if(p.g=='garden'&&!gardenG.userData.done){buildGarden(gardenG);gardenG.userData.done=1}roomG.visible=p.g=='room';gardenG.visible=p.g=='garden';S.background=p.g=='garden'?bgSky:bgRoom;
  for(const k in sets)sets[k].visible=k==name;if(build[name]&&!sets[name]){const g=new T.Group(),b=new T.Group();build[name](g);g.traverse(()=>{});const blobs=[];g.children.slice().forEach(c=>{if(c.isMesh&&c.material.isMeshBasicMaterial){g.remove(c);blobs.push(c)}});bake(g,b);blobs.forEach(x=>b.add(x));sets[name]=b;stg.add(b)}

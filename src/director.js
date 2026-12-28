@@ -2,15 +2,19 @@
 import * as T from 'three';
 import {go,cut,PLACES,stg,clock,stopAll,wait,still,cur,cam,orb,calm,onFrame,camTo,halfWidth} from './stage.js';
 import {doll} from './doll.js';
-import {KIDS,TEACHER} from './cast.js';
+import {KIDS,TEACHER} from './cast.js';import {INCE} from './kit.js';
 import {W,DO,SEAT,wipe,update,thing,attach,base,headAt,setPlates,setPaints,kindOf,P} from './act.js';
 const V=(x,y,z)=>new T.Vector3(x,y,z),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-export const people=()=>{for(const k of[...KIDS,TEACHER]){const d=doll(k.id,{...k.look,sym:k.sym});stg.add(d.root);d.root.visible=false;W.dolls[k.id]=d}};
+/* the figures are made anew whenever the class changes */
+export const people=()=>{for(const id in W.dolls){const d=W.dolls[id];stg.remove(d.root);d.root.traverse(o=>o.geometry?.dispose?.());delete W.dolls[id]}INCE.k=KIDS.length>10?.62:1;for(const k of[...KIDS,TEACHER]){const d=doll(k.id,{...k.look,sym:k.sym});stg.add(d.root);d.root.visible=false;W.dolls[k.id]=d}INCE.k=1};
 export const fresh=d=>{Object.assign(d.P,SEAT.stand);d.seat='stand';d.ik.A.w=d.ik.B.w=0;d.ik.A.get=d.ik.B.get=null;d.look.w=0;d.look.get=null;d.face={mouth:'n',talk:0,brow:0,shut:0,cry:0};d.busyHands=0;d.root.rotation.set(0,0,0);d.root.position.set(0,0,0);d.scarf.visible=false;d.paint.value=9;d.vx=0;d.px=undefined};
 const MARK={1:[[-.1,0]],2:[[-.85,0],[.85,0]],3:[[-1.25,0],[0,-.25],[1.25,0]],4:[[-1.55,.05],[-.5,-.25],[.55,-.25],[1.6,.05]],5:[[-1.7,.1],[-.88,-.25],[0,-.4],[.88,-.25],[1.7,.1]]};
 /* the class photograph without a camera */
-export const photo=(paint={})=>{stopAll();go('foto');wipe();W.cast=[];const back=['deniz','nehir','bulut','poyraz'],front=['toprak','gunes','yagmur','defne'];for(const id in W.dolls){const d=W.dolls[id];fresh(d);d.root.visible=true;d.paint.value=id=='ogretmen'?9:paint[id]??9}
- back.forEach((k,i)=>{const d=W.dolls[k];d.root.position.set(-1.96+i*1.12,.318,-.95);d.root.rotation.y=(1.5-i)*.07});front.forEach((k,i)=>{const d=W.dolls[k];d.root.position.set(-2.3+i*1.3,0,.55);d.root.rotation.y=(1.5-i)*.09;d.seat='floor';Object.assign(d.P,SEAT.floor)});const m=W.dolls.ogretmen;m.root.position.set(2.62,0,-.95);m.root.rotation.y=-.2;cut(PLACES.foto.cam);update()};
+export const photo=(paint={})=>{stopAll();go(KIDS.length>8?'fotob':'foto');wipe();W.cast=[];for(const id in W.dolls){const d=W.dolls[id];fresh(d);d.root.visible=true;d.paint.value=id=='ogretmen'?9:paint[id]??9}
+ const n=KIDS.length,m=W.dolls.ogretmen,yer=(k,x,y,z,ry,yerde)=>{const d=W.dolls[k.id];d.root.position.set(x,y,z);d.root.rotation.y=ry;if(yerde){d.seat='floor';Object.assign(d.P,SEAT.floor)}};
+ if(n<=8){const back=KIDS.filter((k,i)=>i%2),front=KIDS.filter((k,i)=>!(i%2)),kb=(back.length-1)/2,kf=(front.length-1)/2;back.forEach((k,i)=>yer(k,-.28+(i-kb)*1.12,.318,-.95,(kb-i)*.07));front.forEach((k,i)=>yer(k,-.35+(i-kf)*1.3,0,.55,(kf-i)*.09,1));m.root.position.set(Math.max(2.62,0),0,-.95);m.root.rotation.y=-.2;cut(FOTO=PLACES.foto.cam)}
+ else{const a=Math.ceil(n*.34),b=Math.ceil((n-a)/2),R=[KIDS.slice(0,a),KIDS.slice(a,a+b),KIDS.slice(a+b)],G=[1.02,.98,.98],Y=[0,.318,.66],Z=[.95,-.35,-1.2];R.forEach((r,q)=>r.forEach((k,i)=>{const c=(r.length-1)/2;yer(k,-.3+(i-c)*G[q],Y[q],Z[q],(c-i)*.035,!q)}));const w=Math.max(...R.map((r,q)=>(r.length-1)*G[q]))/2;m.root.position.set(-.3+w+1.15,0,-.35);m.root.rotation.y=-.2;const W2=2*w+3.6;cut(FOTO={t:[.18,1.16,-.2],az:0,el:.13,w:W2,h:Math.max(3.9,W2*.4)})}update()};
+export let FOTO=PLACES.foto.cam;
 export const camFor=(sc,k)=>{const c=PLACES[W.place].cam,n=W.cast.filter(d=>!d.A).length;const big=W.cast.some(d=>d.A&&d.root.visible);const w=Math.max(c.w,n>3?6.6:n==3?6:0,big?5.9:0);return{...c,w,h:w/c.w*c.h}};
 export const setup=sc=>{stopAll();const pl=PLACES[sc.yer]?sc.yer:'hali';W.place=pl;go(pl);wipe();W.speed=1;W.user=null;W.row=null;W.slot=null;W.mixed=null;W.surf=pl=='masa'?{y:.7,z:-.15,t:1}:{y:0,z:.45,t:0};
  for(const id in W.dolls){fresh(W.dolls[id]);W.dolls[id].root.visible=false}

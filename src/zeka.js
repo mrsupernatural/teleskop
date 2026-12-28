@@ -1,5 +1,5 @@
 /* the live version: Claude reads the note, but only inside the rules below, and code checks the answer again */
-import {KODALAN,KOD,ALAN} from './veri.js';import {bul,nz,tirnak,cevap,gizle,ac,maske,adVar,adsizla} from './kural.js';import {DO} from './act.js';import {KIDS} from './cast.js';
+import {yasAd,ustKod,KODALAN,KOD,ALAN} from './veri.js';import {bul,nz,tirnak,cevap,gizle,ac,maske,adVar,adsizla} from './kural.js';import {DO} from './act.js';import {KIDS} from './cast.js';
 const KURAL=`Kurallar:
 1. Notta ve öğretmenin cevaplarında olmayan hiçbir şey ekleme. Sayı, eşya, yer, söz ya da duygu uydurma. Eksikse boş bırak.
 2. Çocuğun sözünü yalnızca öğretmen yazdıysa “ ” içinde ver, sözcükleri değiştirme.
@@ -50,7 +50,7 @@ satirlar: düzeltmeyle yanlış kalan kayıt cümlelerinin yenisi. Gerekmiyorsa 
 const kodListe=A=>KOD.filter(k=>!A||!k[3]||k[2]=='e'||A.includes(k[2])).map(k=>k[0]+' '+k[1]).join('\n');
 export const kayitAI=async(...a)=>{try{return await kayitIste(kodListe(a[1].alanlar?.length?a[1].alanlar:null),...a)}catch(e){if(e?.code!='prompt_too_large'||a[3]?.aborted)throw e;return kayitIste(kodListe([]),...a)}};
 const kayitIste=async(kodlar,ask,o,ids,signal,onText)=>{const m=maske(ids,o.not),ad=i=>m[i]||'';const qa=o.sorular.filter(q=>cevap(q)).map(q=>`<cevap soru="${temiz(gizle(q.s,m)).replace(/"/g,"'")}">${temiz(gizle(cevap(q),m))}</cevap>`).join('\n');
- const r=await ask.json(`Sen okul öncesi öğretmeninin gözlem kaydını ve bu kaydın kısa bir 3B canlandırmasını hazırlayan bir yardımcısın. Çocuklar 60-72 aylık.
+ const r=await ask.json(`Sen okul öncesi öğretmeninin gözlem kaydını ve bu kaydın kısa bir 3B canlandırmasını hazırlayan bir yardımcısın. Çocuklar ${yasAd()}lık.
 ${KURAL}
 Çocuklar: ${ids.map(ad).join(', ')}. Kaydın asıl çocuğu: ${ad(o.cocuk)}. Öğretmen sahnede "Öğretmen" adıyla geçer, kayıtta "ben" diye yazılır.
 <not>${temiz(gizle(o.not,m))}</not>
@@ -106,7 +106,8 @@ Yalnızca şu JSON'u döndür:
 alan şunlardan biri: ${ALAN.map(a=>a[0]+' ('+a[1]+')').join(', ')}.`,{signal});
  const a=ac(r,m)||{},n=nz([o.not,...o.sorular.map(cevap),...o.gorulen].join(' '));o.pano=String(a.pano||o.tahmin);o.pg=String(a.pg||'')||null;o.po=String(a.po||'')||null;if(!o.pg||adVar(o.pg)||tirnak(o.pg).some(q=>!n.includes(nz(q))))o.pg=adsizla(o.gorulen.join(' '),o.cocuk);if(!o.po||adVar(o.po))o.po=adsizla(o.olabilir,o.cocuk,'eba');if(adVar(o.pano))o.pano=o.tahmin;o.aile=adsizla(a.aile,o.cocuk,'aile');if(!o.aile||tirnak(o.aile).some(q=>!n.includes(nz(q))))o.aile=adsizla('Merhaba, bugün sınıfta bir an not ettim. '+o.gorulen.join(' '),o.cocuk,'aile');o.eba=adsizla(a.eba,o.cocuk,'eba').slice(0,400);if(!o.eba||tirnak(o.eba).some(q=>!n.includes(nz(q))))o.eba=adsizla(o.gorulen.join(' '),o.cocuk,'eba').slice(0,200);const R=Array.isArray(a.rapor)?a.rapor:[];o.rapor=[ALAN.some(x=>x[0]==R[0])?R[0]:'sd',adsizla(R[1]||o.gorulen[0],o.cocuk,'eba'),String(R[2]||'')];o.plan=dizi(a.plan).map(x=>adsizla(String(x),o.cocuk,'eba').slice(0,80)).filter(Boolean).slice(0,2);for(const f of['olm','yap'])o[f]=a[f]?adsizla(a[f],o.cocuk,'eba'):'';o.sira=a.sira?adsizla(a.sira,o.cocuk,'eba').slice(0,70):'';o.mektup=a.mektup?adsizla(a.mektup,o.cocuk):'';if(tirnak(o.yap+o.olm).some(q=>!n.includes(nz(q))))o.yap=o.olm='';return o};
 /* two or three moments of one child: Claude looks for one question that joins them */
-export const panoAI=async(ask,A,k,signal)=>{const m=maske([k],A.map(o=>o.not).join(' '));const r=await ask.json(`Bir okul öncesi öğretmeni aynı çocukla ilgili ${A.length} kısa anı bir sınıf panosunda yan yana koyuyor. Anları birleştiren soruyu bul.
+/* one child in several moments (k), or one activity with several children (etk) */
+export const panoAI=async(ask,A,k,etk,signal)=>{const ids=[...new Set(A.map(o=>o.cocuk))],m=maske(ids,A.map(o=>o.not).join(' '));const r=await ask.json(`Bir okul öncesi öğretmeni ${k?`aynı çocukla ilgili ${A.length} kısa anı`:`aynı etkinlikten (${temiz(gizle(etk||'',m))}) ${A.length} farklı çocuğun anlarını`} bir sınıf panosunda yan yana koyuyor. Anları birleştiren soruyu bul.${k?'':' Çocukları birbiriyle karşılaştırma, sıralama. Etkinliğin nelere fırsat verdiğini anlat.'}
 ${KURAL}
 Hiçbir metinde çocuk adı geçmez. Anlar arasında bir gelişme yoksa varmış gibi yazma, başarı hikâyesi kurma.
 ${A.map((o,i)=>`<an sira="${i+1}">${temiz(gizle((o.pg||o.gorulen.join(' '))+(o.neden?' Çocuğun verdiği neden: '+o.neden:''),m))}</an>`).join('\n')}
@@ -117,5 +118,15 @@ Yalnızca şu JSON'u döndür:
 "yeni":"öğretmenin bundan sonra arayacağı yeni soru, en çok 9 sözcük",
 "sira":"panoya bakan çocuklara soru, 4-8 sözcük",
 "aile":"ailelere 2-3 kısa cümlelik mektup, evde yapılabilecek tek küçük şey"}`,{signal});
- const a=ac(r,m)||{},n=nz(A.map(o=>o.not+' '+o.gorulen.join(' ')).join(' ')),t=(x,l)=>{const s=adsizla(String(x||''),k,'eba').slice(0,l);return s},ok=x=>x&&!tirnak(x).some(q=>!n.includes(nz(q))&&!/sor/.test(x));
- return{soru:ok(a.soru)?t(a.soru,60):'',kars:{bas:A.length>2?'Üç an yan yana':'İki an yan yana',alt:ok(a.alt)?t(a.alt,220):''},sonra:dizi(a.sonra).map(x=>t(x,90)).filter(Boolean).slice(0,3),yeni:t(a.yeni,90),sira:t(a.sira,70),aile:t(a.aile,420)}};
+ const a=ac(r,m)||{},n=nz(A.map(o=>o.not+' '+o.gorulen.join(' ')).join(' ')),t=(x,l)=>adsizla(String(x||''),k,k?'eba':'pano').slice(0,l),ok=x=>x&&!tirnak(x).some(q=>!n.includes(nz(q))&&!/sor/.test(x));
+ return{soru:ok(a.soru)?t(a.soru,60):'',kars:{bas:k?A.length>2?'Üç an yan yana':'İki an yan yana':'',alt:ok(a.alt)?t(a.alt,220):''},sonra:dizi(a.sonra).map(x=>t(x,90)).filter(Boolean).slice(0,3),yeni:t(a.yeni,90),sira:t(a.sira,70),aile:t(a.aile,420)}};
+
+/* the month in plain sentences. It gets the draft, which has no names, and may not add a number the draft does not have */
+export const ayAI=async(ask,taslak,signal)=>{const r=await ask.json(`Okul öncesi öğretmeninin aylık planındaki "Çocuk Açısından Değerlendirme" bölümü için aşağıdaki gözlem özetini düzgün, akıcı bir metne çevir.
+${KURAL}
+- 5-9 cümle, geçmiş zamanlı ve edilgen değerlendirme dili: "gözlemlendi", "görüldü".
+- Yalnızca özette olanı yaz. Yeni davranış, sayı ya da neden ekleme. Bütün sınıfa genelleme, "bazı çocuklar" ya da "bir çocuk" de.
+- Çocukları karşılaştırma, tanı ya da başarı sözü kullanma. Çocuk adı yazma.
+- Desteğe ihtiyaç görülen anlar varsa gelecek ay yapılacak küçük bir düzenlemeyle bitir.
+<ozet>${temiz(taslak)}</ozet>
+Yalnızca şu JSON'u döndür: {"metin":"..."}`,{signal});const x=String(r?.metin||'').trim(),S=t=>new Set(t.match(/\d+/g)||[]),v=S(taslak);if(x.length<60||adVar(x)||[...S(x)].some(q=>!v.has(q)))throw{code:'invalid_json'};return x.slice(0,2500)};

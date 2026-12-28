@@ -1,10 +1,11 @@
-"""MEB Okul Öncesi Eğitim Programı PDF'inden 60-72 ay kod listesini kurar.
-python3 -I araclar/kodlar.py program.pdf   ->  src/kodlar.json   [kod, ifade, alan, en alt düzey mi, üst başlık]"""
+"""MEB Okul Öncesi Eğitim Programı PDF'inden kod listesini kurar.
+python3 -I araclar/kodlar.py program.pdf   ->  src/kodlar.json   [kod, ifade, alan, en alt düzey mi, üst başlık]
+Alan kodları yaş grubuna göre değişir: src/kodlar.json 60-72 ay ve ortak bileşenler, src/kodlaryas.json {"36": [...], "48": [...]} yalnızca alan kodları."""
 import json,os,re,sys
 import pdfplumber
 F=sys.argv[1];KOK=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALAN={'TADB':'tr','TAOB':'tr','TAKB':'tr','TAEOB':'tr','MAB':'mat','FAB':'fen','SAB':'sos','HSAB':'har','SNAB':'san','MDB':'muz','MSB':'muz','MÇB':'muz','MHB':'muz'}
-YAS='(60-72 AY)';HARF='abcçdefgğhıijk';kodlar=[];sorun=[]
+HARF='abcçdefgğhıijk';kodlar=[];sorun=[];YK={'36-48':[],'48-60':[],'60-72':kodlar}
 def satirlar(ws):
     L=[]
     for w in sorted(ws,key=lambda w:(w['top'],w['x0'])):
@@ -17,7 +18,9 @@ with pdfplumber.open(F) as pdf:
     # Ek-1: alan tabloları. Her hücre renkli bir kutu
     for p,m in zip(pdf.pages,metin):
         ilk=m.strip().split('\n')[:2]
-        if not any(YAS in l and 'ALAN' in l for l in ilk): continue
+        yas=next((y for y in YK if any(f'({y} AY)' in l and 'ALAN' in l for l in ilk)),None)
+        if not yas: continue
+        hedef=YK[yas]
         ws=[w for w in p.extract_words(x_tolerance=1.5,y_tolerance=2) if w.get('upright',True)]
         kod=[w for w in ws if re.match(r'^[A-ZÇ]{2,5}\.\d+\.$',w['text'])]
         if not kod: continue
@@ -30,12 +33,12 @@ with pdfplumber.open(F) as pdf:
         for k in sorted(kod,key=lambda w:w['top']):
             b=kutu(k);c=k['text'][:-1];a=ALAN[c.split('.')[0]]
             ad=duz(re.sub(r'^\S+\s*','',satirlar([w for w in ws if kod[0]['x0']-6<=w['x0']<bx-3 and w['top']>ust and icinde(w,b)])))
-            kodlar.append([c,ad,a,0,'']);hs=[]
+            hedef.append([c,ad,a,0,'']);hs=[]
             for h in [h for h in harf if b['top']-2<=h['top']<=b['bottom']+1]:
                 hb=kutu(h);t=duz(re.sub(r'^\S+\s*','',satirlar([w for w in ws if w['x0']>=bx-3 and w['top']>ust and icinde(w,hb)])))
-                hs.append(h['text'][:-1]);t=t if t.endswith('.') else t+'.';kodlar.append([f'{c}.{hs[-1]}',t,a,1,ad])
-                if len(t)<6: sorun.append((c,hs[-1],t))
-            if ''.join(hs)!=HARF[:len(hs)]: sorun.append((c,hs))
+                hs.append(h['text'][:-1]);t=t if t.endswith('.') else t+'.';hedef.append([f'{c}.{hs[-1]}',t,a,1,ad])
+                if len(t)<6: sorun.append((yas,c,hs[-1],t))
+            if ''.join(hs)!=HARF[:len(hs)]: sorun.append((yas,c,hs))
     # Ek-11, 12, 13, 14: her kutudaki metin kod numarasına göre bölünür
     D=re.compile(r'((?:SDB\d\.\d\.SB\d\.\s?G\d+|SDB\d\.\d\.SB\d|OB\d\.\d\.SB\d|OB\d\.\d|D\d+\.\d+\.\d+|D\d+\.\d+|E\d\.\d))\.?\s*');BUL={};SDB={};DG={}
     for p,m in zip(pdf.pages,metin):
@@ -68,7 +71,7 @@ for i,ad in enumerate(DEGER,1):
 for c,ad in OBAS.items():
     kodlar.append([c,ad,'ob',0,''])
     for k in sorted((k for k in BUL if k.startswith(c+'.')),key=sira): kodlar.append([k,BUL[k],'ob',1 if '.SB' in k else 0,ad])
-tek={k[0] for k in kodlar};assert len(tek)==len(kodlar);assert not sorun,sorun
+tek={k[0] for k in kodlar};assert len(tek)==len(kodlar);assert not [q for q in sorun if q[0]=='60-72'],sorun;print('sorun',sorun)
 # sıra atlayan numara var mı
 for on in {re.sub(r'\d+$','',c) for c in tek if re.search(r'\d$',c)}:
     n=sorted(int(c[len(on):]) for c in tek if c.startswith(on) and c[len(on):].isdigit())
@@ -80,3 +83,7 @@ for k in eski:
     elif sade(Y[k[0]][1])!=sade(k[1]): print('FARKLI',k[0],'|',k[1],'|',Y[k[0]][1])
 with open(KOK+'/src/kodlar.json','w',encoding='utf8') as f: f.write('[\n'+',\n'.join(json.dumps(k,ensure_ascii=False,separators=(',',':')) for k in kodlar)+'\n]\n')
 print(len(kodlar),'kod,',sum(k[3] for k in kodlar),'en alt düzey');import collections;print(collections.Counter(k[2] for k in kodlar))
+
+kucuk={y[:2]:YK[y] for y in ('36-48','48-60')}
+for y,L in kucuk.items(): assert len({k[0] for k in L})==len(L),y;print(y,len(L),collections.Counter(k[2] for k in L))
+with open(KOK+'/src/kodlaryas.json','w',encoding='utf8') as f: f.write('{'+',\n'.join(json.dumps(y)+':[\n'+',\n'.join(json.dumps(k,ensure_ascii=False,separators=(',',':')) for k in L)+'\n]' for y,L in kucuk.items())+'}\n')

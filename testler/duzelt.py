@@ -10,7 +10,7 @@ async def main():
         cx=await b.new_context(viewport={'width':1366,'height':768},offline=True);await cx.add_init_script(MOCK);pg=await cx.new_page()
         pg.on('pageerror',lambda e:print('  ERR',str(e)[:900]))
         await pg.goto(f'file://{KOK}/dist/index.html?hold&q=2');await pg.wait_for_function('window.__ready',timeout=120000)
-        r=await pg.evaluate('''async c=>{const g=__g,s=g.st,W=ms=>new Promise(r=>setTimeout(r,ms));s.not=c.not;s.elle=0;g.bas(1);window.__q=[...c.cevap];await g.isle();await W(60);await g.flush();document.querySelector('[data-do=ileri]')?.click();await W(120);await g.flush();document.querySelector('[data-do=ok]').click();await W(80);await g.flush();'''+G+'''
+        r=await pg.evaluate('''async c=>{const g=__g,s=g.st,W=ms=>new Promise(r=>setTimeout(r,ms));s.not=c.not;s.elle=0;g.bas(1);window.__q=[...c.cevap];{const n=g.notAl();if(n)await g.canlandir(n)}await W(60);await g.flush();document.querySelector('[data-do=ileri]')?.click();await W(120);await g.flush();document.querySelector('[data-do=ok]').click();await W(80);await g.flush();'''+G+'''
          const once=JSON.parse(JSON.stringify(s.o.sahne.adimlar)),R={once:once.map(x=>x.yap)};document.querySelector('[data-do=duz]').click();await W(60);document.querySelectorAll('[data-do=har]')[1].click();for(let i=0;i<60;i++){g.tick(16);await g.flush()}g.put();g.draw();return R}''',C)
         print(r);await pg.screenshot(path=CIKTI+'/duz1.png')
         for ad,soz,cevap in(

@@ -1,5 +1,5 @@
 /* rules that are checked by code, whoever wrote the text */
-import {KOD,kod} from './veri.js';import {KIDS} from './cast.js';
+import {KOD,kod,yasAd} from './veri.js';import {KIDS,ORNEKSINIF} from './cast.js';
 export const kucuk=s=>String(s||'').toLocaleLowerCase('tr');
 export const nz=s=>kucuk(s).replace(/[^\p{L}\p{N}\s]/gu,'').replace(/\s+/g,' ').trim();
 const kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -10,15 +10,20 @@ export const tumu=o=>[o.not,...o.sorular.map(cevap)].join(' | ');
 export const tirnak=s=>[...String(s||'').matchAll(/“([^”]+)”/g)].map(m=>m[1]);
 /* a name never leaves the page: it is swapped for another one that takes the same endings, and swapped back in the answer */
 const TAKMA={yagmur:['Onur','Uğur'],deniz:['Filiz','Cengiz'],nehir:['Emir','Demir'],gunes:['Dilek','Melek'],toprak:['Burak','Berrak'],bulut:['Umut','Mesut'],defne:['Ece','Emine'],poyraz:['Ayaz','Niyaz']};
+const HAVUZ={a0:['Arda','Seda','Tuna'],a1:['Barış','Aras','Berat'],a2:['Kaan','Baran','Tarkan'],e0:['Ece','Emine','Ali'],e1:['Mert','Elif','Melis'],e2:['Emir','Filiz','Selin'],o0:['Banu','Ebru','Duru'],o1:['Umut','Mesut','Doruk'],o2:['Onur','Uğur','Harun'],u0:['Öykü','Ülkü','Türkü'],u1:['Ertürk','Göktürk','Özgüç'],u2:['Özgür','Gündüz','Nilgün']};
+/* another name that takes the same endings: same last vowel, same kind of last letter */
+const benzer=ad=>{const k=kucuk(ad),v=[...k].filter(c=>'aıeioöuü'.includes(c)).at(-1)||'e',s=k.at(-1);return HAVUZ[('aı'.includes(v)?'a':'ei'.includes(v)?'e':'ou'.includes(v)?'o':'u')+('aıeioöuü'.includes(s)?0:'fstkçşhp'.includes(s)?1:2)]};
+const SONEK="(?:[’']?(?:y?l[ae]|n?[dt][ae]n?|n?[ıiuü]n|[yn]?[ıiuüae]|s[ıiuü]n?[ıiuüae]?|l[ae]r\\p{L}{0,4}|c[ae]|g?il\\p{L}{0,4}))?(?!\\p{L})";
 const buyut=s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);
+const TAKASI=Object.fromEntries(ORNEKSINIF.map(k=>[k.id,k.ad]));
 /* who the note names, in the order of the note: the first one is the child the record belongs to */
-export const kimler=t=>KIDS.map(k=>[k.id,kucuk(t).search(new RegExp('(?<!\\p{L})'+kucuk(k.ad)+'(?!\\p{L}{4})','u'))]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
-export const maske=(ids,t)=>{const m={};for(const id of ids)m[id]=TAKMA[id].find(x=>!kucuk(t).includes(kucuk(x)))||TAKMA[id][0];return m};
+export const kimler=t=>KIDS.map(k=>[k.id,kucuk(t).search(new RegExp('(?<!\\p{L})'+kucuk(k.ad)+SONEK,'u'))]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+export const maske=(ids,t)=>{const m={},var_=new Set(KIDS.map(k=>kucuk(k.ad)));for(const id of ids){const ad=KIDS.find(k=>k.id==id)?.ad;if(!ad)continue;const L=TAKMA[id]&&buyut(kucuk(ad))==TAKASI[id]?TAKMA[id]:[...benzer(ad),...Object.values(HAVUZ).flat()];m[id]=L.find(x=>!kucuk(t).includes(kucuk(x))&&!var_.has(kucuk(x))&&!Object.values(m).includes(x))||L[0]}return m};
 const degis=(s,a,b)=>[[a,b],[kucuk(a),kucuk(b)],[a.toLocaleUpperCase('tr'),b.toLocaleUpperCase('tr')]].reduce((t,[x,y])=>t.replace(new RegExp('(?<!\\p{L})'+x,'gu'),y),s);
 export const gizle=(s,m)=>Object.entries(m).reduce((t,[id,y])=>degis(t,KIDS.find(k=>k.id==id).ad,y),String(s));
 export const ac=(v,m)=>typeof v=='string'?Object.entries(m).reduce((t,[id,y])=>degis(t,y,KIDS.find(k=>k.id==id).ad),v):Array.isArray(v)?v.map(x=>ac(x,m)):v&&typeof v=='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,ac(x,m)])):v;
 /* the wall sheet carries no names: words that are a child's name are left out of the captions */
-export const adVar=s=>KIDS.some(k=>new RegExp('(?<!\\p{L})'+kucuk(k.ad),'u').test(kucuk(s)));
+export const adVar=s=>KIDS.some(k=>new RegExp('(?<!\\p{L})'+kucuk(k.ad)+SONEK,'u').test(kucuk(s)));
 export const adsiz=s=>{const w=String(s).split(/\s+/).filter(x=>!adVar(x));return w.join(' ')||String(s)};
 /* a child's words when they hold a name: the name becomes three dots */
 export const noktali=s=>String(s||'').replace(new RegExp('(?<!\\p{L})(?:'+KIDS.map(k=>k.ad+'|'+kucuk(k.ad)).join('|')+')(?:[’\']?\\p{L}{0,4})(?!\\p{L})','gu'),'…');
@@ -35,7 +40,7 @@ export const denetle=o=>{const t=tumu(o),n=nz(t),L=[],ek=(ok,m)=>L.push([ok,m]);
  ek(q.every(x=>n.includes(nz(x))),q.length?'Tırnak içindeki söz sizin yazdığınız söz.':'Kayıtta tırnaklı söz yok, çünkü siz yazmadınız.');
  ek(o.sahne.adimlar.every(a=>bul(t,a.alinti)),'Sahnedeki her hareketin notunuzda karşılığı var.');
  ek(!o.gorulen.some(x=>YARGI.test(kucuk(x))),'Yorum ve yargı sözleri kayda girmedi.');
- {const siz=o.kodlar.filter(k=>k[3]=='o'&&k[2]!==0).length;ek(o.kodlar.every(k=>kod(k[0])||k[3]=='o'),siz?`${siz} kodu siz eklediniz, öbürleri 60-72 ay listesinden.`:'Kodlar 60-72 ay listesinden.')}
+ {const siz=o.kodlar.filter(k=>k[3]=='o'&&k[2]!==0).length;ek(o.kodlar.every(k=>kod(k[0])||k[3]=='o'),siz?`${siz} kodu siz eklediniz, öbürleri ${yasAd()} listesinden.`:`Kodlar ${yasAd()} listesinden.`)}
  if(o.atilan)ek(true,`Notta karşılığı bulunmayan ${o.atilan} parça çıkarıldı.`);return L};
 export {KOD};
 /* finding a code by its number, its area or a word in any form: "sayma" also finds "sayar" */

@@ -4,15 +4,12 @@ Okul öncesi öğretmeninin kısa gözlem notunu canlandıran ve etkileşimli bi
 
 ## Nasıl çalışıyor
 
-1. Öğretmen notunu yazar.
-2. Araç yorum sözlerini ayırır, en çok üç kısa soru sorar.
-3. Öğretmen kaydı okur ve onaylar.
-4. An, 3D figürlerle canlanır. Her hareket nottaki bir söze bağlıdır.
-5. Pano hazır olur. Fotoğrafa dokununca sahne fotoğrafın içinde oynar.
-6. Öğretmen kartları kaldırır, taşır, büyütür, yazılarını değiştirir, çizim ekler.
-7. Aynı çocuğun yeni anı, öğretmen "evet" derse aynı sorunun panosuna girer.
-
-Aile notu, EBA açıklaması, kodlar, rapor, portfolyo sayfası, video ve sınıf haritası "Detaylı çıktılar" bölümündedir.
+1. **Sınıfım.** Öğretmen takma adları ve simgeleri girer. Figürler rastgele dağıtılır, çocuğun görünüşü sorulmaz.
+2. **Not yaz.** Gün içinde kısa not: kim, nerede, hangi etkinlik, desteğe ihtiyacı var mıydı. Kaydet ve geç.
+3. **Bu ay.** Notlar günlere dizili durur, kimin için not olmadığı görünür. Öğretmen en çok üç an seçer.
+4. Araç yorum sözlerini ayırır, en çok üç kısa soru sorar. Öğretmen kaydı okur ve onaylar.
+5. **Panolar.** Seçilen anlar pano olur: bir çocuğun birkaç anı ya da bir etkinlikte birkaç çocuk. Fotoğrafa dokununca sahne fotoğrafın içinde oynar. Her hareket nottaki bir söze bağlıdır.
+6. **Detaylı çıktılar.** Ay sonu metni, aile notu, EBA açıklaması, kodlar, rapor taslağı, portfolyo sayfası, video ve sınıf haritası.
 
 ## Çalıştırma
 
@@ -35,7 +32,9 @@ npm run build
 | `src/duvar.js`, `src/pano.css` | Etkileşimli pano |
 | `src/zeka.js` | Yapay zekâya giden istekler |
 | `src/kural.js` | Ad gizleme, alıntı denetimi |
-| `src/kodlar.json` | MEB 2026 programından 60-72 ay kodları (719) |
+| `src/kodlar.json`, `src/kodlaryas.json` | MEB 2026 programının kodları: 60-72 ay ve ortak bileşenler, 36-48 ve 48-60 ay alan kodları |
+| `src/cast.js` | Örnek sınıf, figürler, simgeler |
+| `src/depo.js` | Kendi sınıfın yalnızca tarayıcıda saklanması |
 | `araclar/kodlar.py` | Kod listesini program PDF'inden kurar. PDF repoda durmaz |
 | `src/veri.js`, `src/anlar.js` | Uydurma sınıf ve örnek notlar |
 | `testler/` | Denetim ve ekran görüntüsü betikleri |

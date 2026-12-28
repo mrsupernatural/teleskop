@@ -30,9 +30,11 @@ export const cloth=(c,o={})=>M(c,{roughness:.95,bumpMap:TX.weave,bumpScale:.8,..
 export const mesh=(g,m,p,parent,o={})=>{const x=new T.Mesh(g,typeof m=='string'?M(m):m);if(p)x.position.set(...p);if(o.r)x.rotation.set(...o.r);if(o.sc)x.scale.set(...o.sc);x.castShadow=o.cast!==false;x.receiveShadow=o.recv!==false;parent.add(x);return x};
 export const box=(w,h,d,m,p,parent,r=.05,o)=>mesh(new RoundedBoxGeometry(w,h,d,Math.max(w,h,d)<.6?1:Math.max(w,h,d)>3?3:2,Math.min(r,w/2.05,h/2.05,d/2.05)),m,p,parent,o);
 export const cyl=(a,b,h,m,p,parent,n=24,o)=>mesh(new T.CylinderGeometry(a,b,h,n),m,p,parent,o);
-export const ball=(r,m,p,parent,o)=>mesh(new T.SphereGeometry(r,28,20),m,p,parent,o);
+/* how finely round things are cut: a class of twenty five is drawn a little coarser */
+export const INCE={k:1};
+export const ball=(r,m,p,parent,o)=>mesh(new T.SphereGeometry(r,Math.round(28*INCE.k),Math.round(20*INCE.k)),m,p,parent,o);
 export const lathe=(pts,m,p,parent,o={})=>mesh(new T.LatheGeometry(pts.map(q=>new T.Vector2(...q)),o.n||40),m,p,parent,o);
-export const cap=(r,l,m,p,parent,o)=>mesh(new T.CapsuleGeometry(r,l,8,18),m,p,parent,o);
+export const cap=(r,l,m,p,parent,o)=>mesh(new T.CapsuleGeometry(r,l,INCE.k<1?5:8,INCE.k<1?12:18),m,p,parent,o);
 export const extr=(pts,d,bev=.05,seg=5)=>{const s=new T.Shape();pts(s);const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:bev,bevelThickness:bev,bevelSegments:seg,curveSegments:20});g.translate(0,0,-d/2);return g};
 export const smooth=pts=>new T.SplineCurve(pts.map(p=>new T.Vector2(...p))).getPoints(pts.length*7).map(v=>[Math.max(0,v.x),v.y]);
 /* merge everything that never moves, one mesh per material */

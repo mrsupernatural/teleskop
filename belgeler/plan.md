@@ -34,20 +34,32 @@ Amaç: Herhangi bir okul öncesi öğretmeni kendi notunu girsin, an canlansın,
 - [x] Kod listesi MEB'in 2026 programından kuruldu: 239 yerine 719 kod.
 - [x] Claude'a yalnızca notun alanlarındaki kodlar ayrıntılı gider.
 
+### Sınıf, not ve ay
+- [x] Kendi sınıf: takma ad, simge, yaş grubu, öğretmen figürü (iki tane), pano zemini. En çok 25 çocuk.
+- [x] Notlar tarayıcıda saklanır. Yedek indirme, yedekten açma, hepsini silme.
+- [x] Hızlı not: tarih, dokuz merkez ve rutinler, etkinlik adı, "desteğe ihtiyacı vardı".
+- [x] Bu ay ekranı: çocuğa ve etkinliğe göre. Seçilen anlar panoya gider.
+- [x] Etkinlik panosu: bir etkinlik, en çok üç çocuk. Çocuklar karşılaştırılmaz.
+- [x] Ay sonu metni ve dönemlik rapor taslağı.
+- [x] Üç yaş grubunun kodları. Kodlar örnek planlardaki düzeyde görünür.
+- [x] İndirilen panoda takma ad ve iç kimlik yok.
+- [ ] Bakanlığın aylık planına aktarma biçimi öğretmenlere sorulacak.
+- [ ] Tekerlekli sandalyeli figür: bütün yürüme hareketleri değişmeli.
+
 ## 2. Aşama
 
 - Yapay zekâ bağlantısı kendi sunucumuzdan. Not başına ücret ölçülür, günlük sınır konur.
 - Ses.
 - Birkaç oyun kalıbı.
-- Öğretmenin kendi sınıfı ve notların saklanması. Okul izni ve KVKK netleşmeden başlanmaz.
+- Notların birden çok cihazda görünmesi. Okul izni, KVKK ve Bakanlığın onay koşulları netleşmeden başlanmaz.
+- Çocukların verisi ve ürünleri ticari amaçla kullanılamaz (program s. 108). Girişim için hukukçuya sorulacak.
 
 ## 28 Aralık değerlendirmesinden çıkanlar
 
 - [x] Ana ekran ne işe yaradığını söylesin: not yaz, panon hazır olsun.
 - [x] Harita, A4, video, EBA ve rapor "Detaylı çıktılar" bölümünde. İlk yol tek: not, sahne, pano.
 - [ ] Not yazmaktan panoya kadar geçen süre ölçülsün.
-- [ ] İndirilen pano dosyasında çocukların iç kimlikleri de takma olsun. Gerçek sınıftan önce şart.
-- [ ] 36-48 ve 48-60 ay kodları için yaş seçimi.
+
 
 ## Bilmediklerimiz
 

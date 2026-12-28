@@ -1,6 +1,12 @@
 /* the invented class: earlier notes and seven worked examples. Nothing here comes from a real child */
-import KOD from './kodlar.json';
-export {KOD};
+import TAM from './kodlar.json';import YASKOD from './kodlaryas.json';
+/* the list of codes for the age group of the class. The list keeps its place, its content changes */
+export const KOD=[...TAM];export const YAS=[['36','36-48 ay'],['48','48-60 ay'],['60','60-72 ay']];let yas='60';export const yasAd=()=>YAS.find(y=>y[0]==yas)[1];
+export const kurYas=y=>{yas=YAS.some(q=>q[0]==y)?y:'60';KOD.splice(0,KOD.length,...(yas=='60'?TAM:[...YASKOD[yas],...TAM.filter(k=>['sd','e','d','ob'].includes(k[2]))]))};
+/* the sample plans of the programme write SDB2.1, D4.1 and OB4. The finer indicator stays behind it as the evidence */
+export const ustKod=c=>(/^SDB\d\.\d(?=\.)|^D\d+\.\d+(?=\.\d)|^OB\d(?=\.)/.exec(c)||[c])[0];
+export const YERLER=[['blok','Blok merkezi'],['kitap','Kitap merkezi'],['okur','Erken okuryazarlık merkezi'],['mat','Matematik merkezi'],['fen','Fen merkezi'],['sanat','Sanat merkezi'],['muzik','Müzik merkezi'],['drama','Dramatik oyun merkezi'],['acik','Açık hava'],['buyuk','Büyük grup etkinliği'],['kucuk','Küçük grup etkinliği'],['gune','Güne başlama'],['beslenme','Beslenme'],['toplanma','Toplanma ve temizlik']];
+export const yerAd=y=>(YERLER.find(q=>q[0]==y)||[])[1]||'';
 export const ALAN=[['tr','Türkçe'],['mat','Matematik'],['fen','Fen'],['sos','Sosyal'],['san','Sanat'],['muz','Müzik'],['har','Hareket ve sağlık'],['sd','Sosyal-duygusal']];
 export const alanAd=k=>(ALAN.find(a=>a[0]==k)||[])[1]||({e:'Eğilim',d:'Değer',ob:'Okuryazarlık'})[k]||'';
 export const kod=c=>KOD.find(k=>k[0]==c);
@@ -9,13 +15,13 @@ export const kodYazi=k=>kod(k[0])?.[1]||k[4]||'';
 export const KODALAN=[...ALAN.slice(0,7),['sd','Sosyal-duygusal'],['e','Eğilimler'],['d','Değerler'],['ob','Okuryazarlık']];
 export const SINIF='Kırlangıçlar Sınıfı';
 export const GECMIS=[
- ['deniz','3 Aralık','tr','Hikâyenin sonunu kendi cümlesiyle anlattı.'],['deniz','9 Aralık','mat','Yapbozun son parçası uymayınca parçayı çevirip yeniden denedi.'],['deniz','15 Aralık','har','Çizgiden çıkınca başa döndü, sonuna kadar yürüdü.'],['deniz','22 Aralık','sd','Sırası gelene kadar elini kaldırıp bekledi.'],
- ['nehir','1 Aralık','tr','“Dal” sözcüğüne uyaklı “bal” dedi.'],['nehir','4 Aralık','sos','Kroki üzerinde sınıfın kapısını gösterdi.'],['nehir','8 Aralık','san','Kestiği kâğıtlardan balık yaptı.'],['nehir','10 Aralık','muz','Şarkı yavaşlayınca adımlarını yavaşlattı.'],['nehir','17 Aralık','sd','Yapbozu bitirince arkadaşına yer açtı.'],['nehir','23 Aralık','har','Topu iki eliyle tutup sepete attı.'],
- ['gunes','2 Aralık','san','Kilden yaptığı kediye kuyruk ekledi.'],['gunes','11 Aralık','san','Resmine üç kez dönüp yeni renk ekledi.'],['gunes','16 Aralık','muz','Davula önce yavaş, sonra hızlı vurdu.'],['gunes','24 Aralık','tr','Resimdeki çocuğun neden ağladığını anlattı.'],
- ['toprak','4 Aralık','fen','Kestanenin suda battığını söyledi.'],['toprak','14 Aralık','mat','Yedi kaşığı yedi tabakla eşledi.'],['toprak','21 Aralık','har','Montunun fermuarını kendi çekti.'],
- ['bulut','7 Aralık','tr','Kitabın kapağına bakıp konusunu tahmin etti.'],['bulut','11 Aralık','har','Tek ayak üstünde beşe kadar durdu.'],['bulut','18 Aralık','sd','Arkadaşına “Önce sen seç.” dedi.'],
- ['defne','9 Aralık','tr','Adının ilk sesini söyledi.'],['defne','18 Aralık','san','İki parça kumaşı kendi seçip yapıştırdı.'],
- ['poyraz','3 Aralık','har','Engellerin üzerinden atlayarak geçti.'],['poyraz','10 Aralık','har','Yokuşta koşarken hızını ayarladı.'],['poyraz','22 Aralık','muz','Ritmi arkadaşının ardından tekrar etti.']].map(([k,t,a,s])=>({k,t,a:[a],s}));
+ ['deniz',3,'tr','kitap','Hikâyenin sonunu kendi cümlesiyle anlattı.'],['deniz',9,'mat','mat','Yapbozun son parçası uymayınca parçayı çevirip yeniden denedi.'],['deniz',15,'har','buyuk','Çizgiden çıkınca başa döndü, sonuna kadar yürüdü.'],['deniz',22,'sd','buyuk','Sırası gelene kadar elini kaldırıp bekledi.'],
+ ['nehir',1,'tr','okur','“Dal” sözcüğüne uyaklı “bal” dedi.'],['nehir',4,'sos','buyuk','Kroki üzerinde sınıfın kapısını gösterdi.'],['nehir',8,'san','sanat','Kestiği kâğıtlardan balık yaptı.'],['nehir',10,'muz','muzik','Şarkı yavaşlayınca adımlarını yavaşlattı.'],['nehir',17,'sd','mat','Yapbozu bitirince arkadaşına yer açtı.'],['nehir',23,'har','acik','Topu iki eliyle tutup sepete attı.'],
+ ['gunes',2,'san','sanat','Kilden yaptığı kediye kuyruk ekledi.'],['gunes',11,'san','sanat','Resmine üç kez dönüp yeni renk ekledi.'],['gunes',16,'muz','muzik','Davula önce yavaş, sonra hızlı vurdu.'],['gunes',24,'tr','kitap','Resimdeki çocuğun neden ağladığını anlattı.'],
+ ['toprak',4,'fen','fen','Kestanenin suda battığını söyledi.'],['toprak',14,'mat','mat','Yedi kaşığı yedi tabakla eşledi.'],['toprak',21,'har','gune','Montunun fermuarını kendi çekti.'],
+ ['bulut',7,'tr','kitap','Kitabın kapağına bakıp konusunu tahmin etti.'],['bulut',11,'har','buyuk','Tek ayak üstünde beşe kadar durdu.'],['bulut',16,'sd','blok','Arkadaşına “Önce sen seç.” dedi.'],
+ ['defne',9,'tr','okur','Adının ilk sesini söyledi.'],['defne',18,'san','sanat','İki parça kumaşı kendi seçip yapıştırdı.'],
+ ['poyraz',3,'har','acik','Engellerin üzerinden atlayarak geçti.'],['poyraz',10,'har','acik','Yokuşta koşarken hızını ayarladı.'],['poyraz',22,'muz','muzik','Ritmi arkadaşının ardından tekrar etti.']].map(([k,d,a,y,s],i)=>({id:'g'+i,k,g:`2026-12-${String(d).padStart(2,'0')}`,yer:y,a:[a],m:s,s}));
 /* soru: one question, tip = sec (tap one or more) or yaz (write) */
 export const ORNEK=[
 {id:'yagmur',cocuk:'yagmur',ad:'Peçete',not:'yağmur bugün çok yardımseverdi masaya peçete koydu saydı bir tane eksik dedi',yorum:['çok yardımseverdi'],

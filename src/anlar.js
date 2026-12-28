@@ -30,3 +30,10 @@ export const PANO_DENIZ={soru:'Olmayınca ne yapıyor?',
  ben:[['Önce','kule yıkılınca “sinirlendi” yazdım.'],['Sonra','yalnızca gördüğümü yazdım: Blokları itti, kollarını bağladı, yeniden kurdu.'],['Şimdi','pes eden değil, kısa bir ara veren bir çocuk görüyorum.']],
  sonra:['Olmayınca önce bekleyeceğim.','“Neyi değiştirdin?” diye soracağım.','Kutu ve kitapla da kule kuracağız.'],yeni:'Bir arkadaşıyla çalışırken de böyle mi yapıyor?',
  sira:'Olmayınca sen ne yaparsın?',aile:'Bir şey olmadığında hemen yardım etmek isteriz. Sınıfta kısa bir bekleyiş, arkadaşımızın kendi yolunu bulmasına yaramış görünüyor. Evde “Başka nasıl olur?” diye sorup biraz bekleyebilirsiniz.'};
+
+/* three children in the garden in the same hour. They stand side by side to show what the garden offers, never to be compared */
+export const PANO_BAHCE={soru:'Bahçede neler oldu?',kars:{bas:'Aynı saatte üç iş',alt:'Karşılaştırmak için değil, bahçenin nelere fırsat verdiğini görmek için yan yana.'},ben:[],
+ sonra:['Bahçeye sepet ve kova da çıkaracağım.','Yaprakları içeri alıp dizmeye devam edeceğiz.','Kuralı kimin koyduğunu dinleyeceğim.'],yeni:'Yağmurlu günde bahçe saati nasıl geçer?',sira:'Bahçede en çok ne yaparsın?',
+ aile:'Bir bahçe saatinde birbirimize yardım ettik, kendi oyun kuralımızı koyduk, yaprakları büyükten küçüğe dizdik. Bu hafta parkta çocuğunuzu biraz uzaktan izleyin, ne yaptığını ona anlattırın.'};
+/* where the ready notes happened: place and activity */
+export const ORNYER={yagmur:['beslenme','Sofra kurma'],deniz:['blok',''],'deniz-yapboz':['mat',''],'deniz-cizgi':['buyuk','Denge oyunu'],nehir:['acik','Bahçe saati'],gunes:['sanat',''],bulut:['acik','Bahçe saati'],toprak:['acik','Bahçe saati'],defne:['kitap','']};

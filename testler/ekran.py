@@ -8,7 +8,7 @@ async def main():
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-background-networking'])
         cx=await b.new_context(viewport={'width':W,'height':H},offline=True,has_touch=W<900,is_mobile=W<900,accept_downloads=True);pg=await cx.new_page()
         pg.on('console',lambda m:print('LOG',m.text[:400]) if m.type=='error' else None);pg.on('pageerror',lambda e:print('ERR',str(e)[:900]));D=[];pg.on('download',lambda d:D.append(d))
-        await pg.goto(url);await pg.wait_for_function('window.__ready',timeout=120000)
+        await pg.goto(url);await pg.wait_for_function('window.__ready',timeout=40000)
         for i in range(0,len(rest),2):
             r=await pg.evaluate('async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));'+rest[i+1]+'}')
             if r is not None: print(rest[i],json.dumps(r,ensure_ascii=False)[:1500])

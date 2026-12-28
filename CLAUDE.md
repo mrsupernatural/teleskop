@@ -10,3 +10,7 @@
 - "Canlandırma, fotoğraf değil" yazısı kaldırılmaz.
 - Değişiklikten sonra `npm run build` ve `npm run kontrol` çalıştır. Görsel değişiklikte ekran görüntüsüne bak.
 - Kararlar ve sıra `belgeler/plan.md` içinde.
+- Öğretmenden çocuğun görünüşü istenmez. Figür rastgele dağıtılır, gözlük ve işitme cihazı gibi özellikler rastgele figürlere konmaz.
+- "Desteğe ihtiyacı vardı" bilgisi panoya, indirilen dosyaya ve aile metinlerine girmez.
+- Kodlar ekranda kısa hâliyle görünür (SDB2.1, D4.1, OB4), ayrıntı altında durur.
+- Kendi sınıfın verisi yalnızca tarayıcıda durur. Saklama değişirse `python3 testler/sinifim.py` çalıştır.
