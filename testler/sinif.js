@@ -1,0 +1,1 @@
+const g=__g;g.kurSinif([...Array(24)].map((_,i)=>({id:'c'+i,ad:'Ad'+i,sym:g.SIMGE[i],fig:i,giy:i*5+2})),OGRNO);g.people();g.st.adim='';document.querySelector('#lab').style.display='none';g.foto();g.draw();await W(300);return [g.G.R.info.render.triangles,g.G.R.info.render.calls]
