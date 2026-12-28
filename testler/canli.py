@@ -14,7 +14,7 @@ async def main():
         for c in CASES:
             if want and c['id'] not in want: continue
             print('==',c['id'])
-            r=await pg.evaluate('''async c=>{const g=__g,s=g.st,W=ms=>new Promise(r=>setTimeout(r,ms));s.kuyruk=null;g.git('sinif');s.not=c.not;s.elle=0;s.kim=[];g.bas(1);window.__sent=[];window.__q=[...c.cevap];if(c.kim){s.kim=c.kim;s.elle=1}{const n=g.notAl();if(n)await g.canlandir(n)}await W(60);await g.flush();const out={kim:s.kim,sorular:s.o?.sorular,adim1:s.adim};
+            r=await pg.evaluate('''async c=>{const g=__g,s=g.st,W=ms=>new Promise(r=>setTimeout(r,ms));s.kuyruk=null;g.git('sinif');s.not=c.not;s.elle=0;s.kim=[];g.bas(1);window.__sent=[];window.__q=[...c.cevap];if(c.kim){s.kim=c.kim;s.elle=1}{const n=g.notAl();if(n)await g.claudeBas(n)}await W(60);await g.flush();const out={kim:s.kim,sorular:s.o?.sorular,adim1:s.adim};
               (c.sec||[]).forEach((x,i)=>{const q=s.o?.sorular[i];if(!q)return;if(q.sec)q.c=[].concat(x);else q.yaz=x});return out}''',c)
             print('  soru',json.dumps(r,ensure_ascii=False)[:900])
             if r['adim1']=='soru': await pg.screenshot(path=f"{CIKTI}/l_{c['id']}_1.png")
