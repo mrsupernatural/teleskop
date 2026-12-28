@@ -1,0 +1,37 @@
+/* the school garden in late autumn */
+import * as T from 'three';
+import {COL,TX,M,mesh,box,cyl,ball,lathe,cap,extr,smooth,cloth,gloss,wood,blob,tex,rnd,bake} from './kit.js';
+const PI=Math.PI;
+export const LEAF=(()=>{const s=new T.Shape();s.moveTo(0,-.5);s.bezierCurveTo(.34,-.3,.4,.12,0,.52);s.bezierCurveTo(-.4,.12,-.34,-.3,0,-.5);const g=new T.ShapeGeometry(s,8),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,Math.abs(x)*.28+y*y*.18)}g.computeVertexNormals();return g})();
+export const FALL=['#e0862c','#c9562b','#e9b23a','#a8432a','#d99a2f','#b9742c'];
+const grass=tex(1024,1024,(g,w,h)=>{g.fillStyle='#86ad52';g.fillRect(0,0,w,h);for(let i=0;i<260;i++){g.fillStyle=rnd()>.5?'rgba(150,186,92,.22)':'rgba(92,134,58,.2)';g.beginPath();g.ellipse(rnd()*w,rnd()*h,24+rnd()*80,16+rnd()*46,rnd()*3,0,7);g.fill()}for(let i=0;i<15000;i++){const x=rnd()*w,y=rnd()*h,l=5+rnd()*9;g.strokeStyle=['rgba(74,116,42,.5)','rgba(172,204,104,.5)','rgba(118,156,66,.55)'][i%3];g.lineWidth=1.3;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*6,y-l);g.stroke()}},{rep:[7,5]});
+const bark=tex(256,512,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);for(let i=0;i<150;i++){const x=rnd()*w;g.strokeStyle=`rgba(40,22,10,${.12+rnd()*.3})`;g.lineWidth=1+rnd()*4;g.beginPath();g.moveTo(x,rnd()*h);g.bezierCurveTo(x+rnd()*14-7,rnd()*h,x+rnd()*14-7,rnd()*h,x+rnd()*10-5,rnd()*h);g.stroke()}},{rep:[2,1]});
+const leaves=(n,put,parent,size=.2,cols=FALL)=>{const m=new T.InstancedMesh(LEAF,new T.MeshStandardMaterial({color:'#fff',roughness:.7,side:T.DoubleSide}),n),o=new T.Object3D(),c=new T.Color();for(let i=0;i<n;i++){put(o,i);o.scale.multiplyScalar(size*(.75+rnd()*.6));o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,c.set(cols[rnd()*cols.length|0]).offsetHSL(0,0,(rnd()-.5)*.08));o.scale.setScalar(1)}m.castShadow=true;m.receiveShadow=true;parent.add(m);return m};
+const crown=(x,y,z,s,cols,parent,n=330)=>{const g=new T.IcosahedronGeometry(1,3),p=g.attributes.position,v=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const k=1+.09*Math.sin(v.x*5+x)+.08*Math.sin(v.y*6+z)+.07*Math.sin(v.z*7+y);p.setXYZ(i,v.x*k,v.y*k*.88,v.z*k)}g.computeVertexNormals();mesh(g,M(cols[0],{roughness:.95}),[x,y,z],parent,{sc:[s,s,s]});
+ leaves(n,o=>{const a=rnd()*PI*2,u=rnd()*2-1,r=Math.sqrt(1-u*u);v.set(Math.cos(a)*r,u,Math.sin(a)*r);o.position.set(x+v.x*s*1.04,y+v.y*s*.93,z+v.z*s*1.04);o.lookAt(o.position.x+v.x+(rnd()-.5)*.9,o.position.y+v.y+(rnd()-.5)*.9,o.position.z+v.z+(rnd()-.5)*.9);o.rotateZ(rnd()*6)},parent,.27,cols)};
+export const buildGarden=S=>{const G=new T.Group();
+ mesh(new T.PlaneGeometry(74,54).rotateX(-PI/2),M('#ffffff',{map:grass,roughness:.98}),[0,0,-6],G,{cast:false});
+ /* rolling hills and far trees */
+ [[-20,-27,17,2.9,'#93b566'],[3,-33,23,3.7,'#a4c37c'],[25,-28,17,3.2,'#8bae5f']].forEach(([x,z,r,h,c])=>mesh(new T.SphereGeometry(1,40,20),M(c,{roughness:1}),[x,-1.2,z],G,{sc:[r,h,9],cast:false}));
+ [[-15,-17,1.35,0],[-9.4,-19,1.05,1],[-1.5,-20,1.2,2],[6.4,-18.4,1.1,0],[12.4,-19.6,1.45,1],[18.4,-17,1.2,2]].forEach(([x,z,s,k])=>{const c=[['#e2a03a','#d9852f'],['#c9652f','#dc8a38'],['#8fae4c','#b9b04a']][k];cyl(.13*s,.2*s,2.2*s,M('#7a5638'),[x,1.1*s,z],G,14);[[0,3.1,0,1.25],[-.85,2.5,.2,.85],[.85,2.6,.1,.9]].forEach(([a,b,d,r],i)=>mesh(new T.IcosahedronGeometry(r*s,2),M(c[i%2],{roughness:1}),[x+a*s,b*s,z+d*s],G,{sc:[1,.9,1]}))});
+ /* school wall with windows, far left */
+ {const x=-15.5,z=-8;box(7,5.2,.5,M('#f6e3c0',{roughness:.9}),[x,2.6,z],G,.08);box(7.6,.34,1.2,M('#b9543f'),[x,5.35,z+.1],G,.08);[-1.9,.2,2.3].forEach(d=>{box(1.35,1.6,.2,M('#fffaf0'),[x+d,3,z+.22],G,.05);box(1.12,1.36,.22,M('#8fc0dd',{roughness:.12}),[x+d,3,z+.25],G,.03);box(.07,1.4,.26,M('#fffaf0'),[x+d,3,z+.27],G,.02)})}
+ /* picket fence */
+ {const fm=M('#fffaf0',{roughness:.6});for(let x=-14;x<=17;x+=.56)mesh(extr(s=>{s.moveTo(-.13,0);s.lineTo(.13,0);s.lineTo(.13,1.02);s.lineTo(0,1.2);s.lineTo(-.13,1.02);s.closePath()},.05,.012,1),fm,[x,.06,-7.6],G);[.42,.86].forEach(y=>box(31.6,.11,.06,fm,[1.5,y,-7.68],G,.02))}
+ /* big tree */
+ {const x=-4.1,z=-2.7,bm=M('#8b6242',{map:bark,bumpMap:bark,bumpScale:3,roughness:.95});lathe(smooth([[.74,0],[.5,.14],[.38,.55],[.32,1.4],[.3,2.4],[.24,3.3],[.1,3.8]]),bm,[x,0,z],G,{n:22});[[-.55,.5,2.5,.9],[.6,-.55,2.7,1.0],[.1,-.2,3.1,.7]].forEach(([dx,r,y,l])=>cyl(.07,.15,l*1.6,bm,[x+dx*.9,y+.45,z],G,12,{r:[0,0,r]}));[0,1.3,2.5,3.9,5.1].forEach(a=>mesh(new T.CapsuleGeometry(.11,.6,6,10),bm,[x+Math.cos(a)*.6,.06,z+Math.sin(a)*.6],G,{r:[0,-a,PI/2-.16]}));
+  const c=['#df8c2f','#cf6b2c','#e9b23a','#c9562b','#dfa036'],F=new T.Group();[[0,4.5,0,1.5],[-1.35,3.85,.25,1.12],[1.35,3.95,.1,1.18],[-.5,3.7,1.0,.95],[.75,3.75,.95,.92],[.1,5.5,-.1,1.0]].forEach(([a,b,d,r],i)=>crown(x+a,b,z+d,r,i%2?c:[c[1],c[0],c[2],c[4]],F));S.add(F)}
+ /* bushes */
+ [[-8.6,-6.6,1.0],[-7.3,-6.8,.75],[8.6,-6.7,1.05],[10.1,-6.6,.8],[1.7,-6.9,.62]].forEach(([x,z,s],i)=>{for(let k=0;k<4;k++)mesh(new T.IcosahedronGeometry(s*(.62-.06*k),2),M(['#5f8f42','#6d9c4b','#557f3b'][(i+k)%3],{roughness:1}),[x+Math.sin(k*2.2)*s*.5,s*.42+k%2*s*.16,z+Math.cos(k*2.2)*s*.3],G)});
+ /* slide */
+ {const A=new T.Group();A.position.set(6.2,0,-3.5);A.rotation.y=-.5;G.add(A);const w=wood('#d9a566');[[-.55,-.45],[.55,-.45],[-.55,.45],[.55,.45]].forEach(([a,b])=>cyl(.07,.07,3.1,w,[a-1.0,1.55,b],A,14));box(1.35,.1,1.1,w,[-1.0,1.7,0],A,.03);for(let i=0;i<5;i++)box(.1,.09,.8,gloss(COL.red),[-1.66-.02*i,.3+i*.31,0],A,.03);
+  const sl=gloss(COL.yellow,{roughness:.38}),pts=[[-.35,1.72],[.2,1.5],[.95,.86],[1.6,.36],[2.2,.24]].map(([a,b])=>new T.Vector2(a,b)),cv=new T.SplineCurve(pts).getPoints(26);const sh=new T.Shape();cv.forEach((p,i)=>i?sh.lineTo(p.x,p.y):sh.moveTo(p.x,p.y));[...cv].reverse().forEach(p=>sh.lineTo(p.x,p.y-.07));const eg=new T.ExtrudeGeometry(sh,{depth:.8,bevelEnabled:false});eg.translate(0,0,-.4);mesh(eg,sl,[0,0,0],A);[-.42,.42].forEach(z=>{const s2=new T.Shape();cv.forEach((p,i)=>i?s2.lineTo(p.x,p.y+.2):s2.moveTo(p.x,p.y+.2));[...cv].reverse().forEach(p=>s2.lineTo(p.x,p.y-.08));const e2=new T.ExtrudeGeometry(s2,{depth:.06,bevelEnabled:true,bevelSize:.015,bevelThickness:.015,bevelSegments:2});e2.translate(0,0,-.03);mesh(e2,gloss(COL.orange,{roughness:.4}),[0,0,z],A)});
+  mesh(new T.ConeGeometry(1.15,.75,4),cloth(COL.blue),[-1.0,3.35,0],A,{r:[0,PI/4,0]});[-.5,.5].forEach(z=>box(1.2,.5,.06,gloss(COL.green),[-1,2.05,z],A,.03))}
+ /* sandbox */
+ {const x=3.1,z=-5.2;[[2.4,.2,0,.78],[2.4,.2,0,-.78]].forEach(([w,h,a,b])=>box(w,.24,h,wood('#c98f55'),[x+a,.12,z+b],G,.05));[-1.2,1.2].forEach(a=>box(.2,.24,1.75,wood('#c98f55'),[x+a,.12,z],G,.05));mesh(new T.SphereGeometry(1,30,12),M('#ecd29a',{roughness:1,bumpMap:TX.plaster,bumpScale:3}),[x,.06,z],G,{sc:[1.15,.17,.74]});lathe(smooth([[0,0],[.15,0],[.2,.28],[.215,.3],[.19,.3],[0,.24]]),gloss(COL.red),[x+.45,.14,z+.2],G);}
+ bake(G,S);
+ /* leaves on the ground, most of them under the tree */
+ leaves(420,(o,i)=>{const near=i<250,a=rnd()*PI*2,r=near?Math.sqrt(rnd())*3.4:0;o.position.set(near?-4.1+Math.cos(a)*r:-13+rnd()*27,.025+rnd()*.03,near?-2.7+Math.sin(a)*r:-6.6+rnd()*13);o.rotation.set(-PI/2+(rnd()-.5)*.6,(rnd()-.5)*.5,rnd()*6)},S,.24);
+ /* clouds */
+ const cm=new T.MeshBasicMaterial({color:'#ffffff'});[[-14,13.5,-36,1.5],[3,15.6,-38,1.9],[19,12.8,-36,1.4]].forEach(([x,y,z,s])=>[[0,0,1.6],[1.7,.35,2],[3.7,0,1.5],[-1.4,-.15,1.1]].forEach(([a,b,r])=>mesh(new T.SphereGeometry(r*s,20,14),cm,[x+a*s,y+b*s,z],S,{sc:[1,.62,.5],cast:false,recv:false})));
+ return G};

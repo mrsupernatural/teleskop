@@ -1,0 +1,46 @@
+# Plan
+
+Amaç: Herhangi bir okul öncesi öğretmeni kendi notunu girsin, an canlansın, etkileşimli pano hazır olsun.
+
+## Kararlar
+
+- Merkez canlandırma. Kaynağı öğretmenin notu.
+- Pano görünümü kalıyor. Asıl okuru yetişkinler. Çocuklarla paylaşım sahneyi birlikte izleyerek olur.
+- Destekleyici malzeme isteğe bağlı. Öğretmen gerekli görürse ekler.
+- Web uygulaması. Telefonda ve sınıf bilgisayarında tarayıcıdan açılır.
+
+## 1. Aşama
+
+### Canlandırma
+- [ ] 15-20 saniyelik sahne. Tekrarlar hızlı, asıl an yavaş.
+- [ ] Kamera önemli anda yaklaşır.
+- [ ] Notta yeri belli olmayan öğretmen sahnede durmaz.
+- [ ] Yanlış hareket bir cümleyle düzeltilir, yalnızca o hareket değişir.
+
+### Pano
+- [ ] Fotoğraf yerinde canlanır ve biraz büyür.
+- [ ] "Sence ne yaptı?" kartları kalkar. Çocuğun nedeni "Sence neden?" kâğıdının altına girer.
+- [ ] Yorumun yanına ikinci bir olası açıklama.
+- [ ] Anlar, öğretmene sorularak bir soru altında birleşir. Gelişim yoksa başarı hikâyesi yazılmaz.
+- [ ] "Çocuklarla izle" düğmesi.
+- [ ] Kart kaldırma, yazıyı değiştirme, malzeme ekleme.
+- [ ] Ardından kart taşıma (yer değiştirme) ve iki boy.
+- [ ] "Sade" ve "Ayrıntılı" hazır başlangıç.
+- [ ] A4 çıktı portfolyo sayfası olur.
+
+### Not
+- [ ] "Siz ne yaptınız?" sorusu.
+- [ ] Kod listesi MEB'in 14 Eylül 2026 tarihli programından yeniden kurulur. Şimdiki liste plan dosyalarından çıktı ve eksik.
+
+## 2. Aşama
+
+- Yapay zekâ bağlantısı kendi sunucumuzdan. Not başına ücret ölçülür, günlük sınır konur.
+- Ses.
+- Birkaç oyun kalıbı.
+- Öğretmenin kendi sınıfı ve notların saklanması. Okul izni ve KVKK netleşmeden başlanmaz.
+
+## Bilmediklerimiz
+
+- Gerçek Claude cevabıyla notlar doğru canlanıyor mu?
+- Başka bir öğretmen bunu kullanmak ister mi?
+- Notu yazıp onaylamak kaç dakika sürüyor?
