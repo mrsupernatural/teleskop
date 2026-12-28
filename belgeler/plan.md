@@ -18,20 +18,21 @@ Amaç: Herhangi bir okul öncesi öğretmeni kendi notunu girsin, an canlansın,
 - [x] Yanlış hareket bir cümleyle düzeltilir, yalnızca o hareket değişir. Gerçek Claude cevabıyla denenmedi.
 
 ### Pano
-- [ ] Fotoğraf yerinde canlanır ve biraz büyür.
-- [ ] "Sence ne yaptı?" kartları kalkar. Çocuğun nedeni "Sence neden?" kâğıdının altına girer.
-- [ ] Yorumun yanına ikinci bir olası açıklama.
-- [ ] Anlar, öğretmene sorularak bir soru altında birleşir. Gelişim yoksa başarı hikâyesi yazılmaz.
-- [ ] "Çocuklarla izle" düğmesi.
-- [ ] Kart kaldırma, yazıyı değiştirme, malzeme ekleme.
-- [ ] Ardından kart taşıma (yer değiştirme) ve iki boy.
-- [ ] "Sade" ve "Ayrıntılı" hazır başlangıç.
-- [ ] A4 çıktı portfolyo sayfası olur.
+- [x] Fotoğraf yerinde canlanır, büyüdü. Panoda anın sonucu görünür.
+- [x] "Sence ne yaptı?" kartları kalktı. Çocuğun nedeni "Sence neden?" kâğıdının altında.
+- [x] Yorumun yanında ikinci bir olası açıklama.
+- [x] Anlar, öğretmene sorularak bir soru altında birleşir. Gelişim yoksa başarı hikâyesi yazılmaz.
+- [x] "Çocuklarla izle": yalnızca sahne, cevabı veren yazı yok.
+- [x] Kart kaldırma, taşıma, iki boy, yazıyı değiştirme, geri alma.
+- [x] Çizim ya da ürün fotoğrafı ekleme. Yüz ve ad çıkartmayla kapatılır.
+- [x] "Sade" ve "Ayrıntılı" hazır başlangıç.
+- [x] A4 çıktı portfolyo sayfası oldu.
 
 ### Not
 - [x] Öğretmen TYMM kodu ekler: arama, alan seçme ya da elle yazma. Eklediği kodu bir gözleme bağlar.
-- [ ] "Siz ne yaptınız?" sorusu.
-- [ ] Kod listesi MEB'in 14 Eylül 2026 tarihli programından yeniden kurulur. Şimdiki liste plan dosyalarından çıktı ve eksik.
+- [x] Notta yoksa "Siz ne yaptınız?" sorulur. Gerçek Claude cevabıyla denenmedi.
+- [x] Kod listesi MEB'in 2026 programından kuruldu: 239 yerine 719 kod.
+- [x] Claude'a yalnızca notun alanlarındaki kodlar ayrıntılı gider.
 
 ## 2. Aşama
 
@@ -42,9 +43,11 @@ Amaç: Herhangi bir okul öncesi öğretmeni kendi notunu girsin, an canlansın,
 
 ## 28 Aralık değerlendirmesinden çıkanlar
 
-- [ ] Ana ekran ne işe yaradığını söylesin: not yaz, panon hazır olsun.
-- [ ] Harita, A4, video, EBA ve rapor ikinci planda dursun, ilk yol tek olsun: not, sahne, pano.
+- [x] Ana ekran ne işe yaradığını söylesin: not yaz, panon hazır olsun.
+- [x] Harita, A4, video, EBA ve rapor "Detaylı çıktılar" bölümünde. İlk yol tek: not, sahne, pano.
 - [ ] Not yazmaktan panoya kadar geçen süre ölçülsün.
+- [ ] İndirilen pano dosyasında çocukların iç kimlikleri de takma olsun. Gerçek sınıftan önce şart.
+- [ ] 36-48 ve 48-60 ay kodları için yaş seçimi.
 
 ## Bilmediklerimiz
 

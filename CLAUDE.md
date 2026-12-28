@@ -5,7 +5,8 @@
 - Notta ya da öğretmenin cevabında olmayan hiçbir şey sahneye, panoya ya da metinlere girmez. Her adımın `alinti` alanı notta geçmeli.
 - Tırnak içinde yalnızca öğretmenin yazdığı söz görünür.
 - Panoda çocuk adı görünmez, simgesi görünür.
-- Program kodlarının ifadeleri özgün hâliyle kalır.
+- Program kodlarının ifadeleri özgün hâliyle kalır. Liste `araclar/kodlar.py` ile kurulur, elle değiştirilmez. Program PDF'i repoya girmez.
+- Anlar kendiliğinden birleşmez, öğretmene sorulur.
 - "Canlandırma, fotoğraf değil" yazısı kaldırılmaz.
 - Değişiklikten sonra `npm run build` ve `npm run kontrol` çalıştır. Görsel değişiklikte ekran görüntüsüne bak.
 - Kararlar ve sıra `belgeler/plan.md` içinde.

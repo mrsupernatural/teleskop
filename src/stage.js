@@ -34,7 +34,7 @@ export const init=(canvas,host,q=0)=>{const R=new T.WebGLRenderer({canvas,antial
  sun.castShadow=true;sun.shadow.mapSize.set(q>1?1024:2048,q>1?1024:2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.024;sun.shadow.radius=4;S.add(sun,sun.target,fill,fill.target,hemi);
  buildRoom(roomG);S.add(roomG);S.add(gardenG);gardenG.position.set(90,0,0);gardenG.visible=false;
  const comp=new EffectComposer(R,new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4}));comp.addPass(new RenderPass(S,cam));const ao=new GTAOPass(S,cam,4,4);ao.output=GTAOPass.OUTPUT.Default;ao.blendIntensity=.9;ao.updateGtaoMaterial({radius:.42,distanceExponent:1.4,thickness:1.1,scale:1.1,samples:16,distanceFallOff:1,screenSpaceRadius:false});ao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:5,rings:2,samples:16});comp.addPass(ao);comp.addPass(new OutputPass());G.comp=comp;
- G.size=()=>{const r=host.getBoundingClientRect();if(!r.width||!r.height)return;const d=ratio();R.setPixelRatio(d);R.setSize(r.width,r.height,false);comp.setPixelRatio(d);comp.setSize(r.width,r.height);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();setCam();G.dirty=3};
+ G.size=()=>{const r={width:host.clientWidth,height:host.clientHeight};if(!r.width||!r.height)return;const d=ratio();R.setPixelRatio(d);R.setSize(r.width,r.height,false);comp.setPixelRatio(d);comp.setSize(r.width,r.height);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();setCam();G.dirty=3};
  if(typeof ResizeObserver!='undefined')new ResizeObserver(()=>G.size()).observe(host);G.size();G.ready=true};
 const ratio=()=>G.q==0?Math.min(devicePixelRatio||1,1.5):G.q==1?Math.min(devicePixelRatio||1,1.25):Math.min(devicePixelRatio||1,1);
 export const draw=()=>{if(G.q==0)G.comp.render();else G.R.render(S,cam)};

@@ -24,12 +24,12 @@ async def main():
             await pg.screenshot(path=f"{CIKTI}/l_{c['id']}_2.png")
             r=await pg.evaluate('''async()=>{const g=__g,s=g.st,W=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('[data-do=ok]').click();await W(80);await g.flush();'''+G+'''await W(200);const o=s.o;return{adim:s.adim,pano:o.pano,pg:o.pg,po:o.po,aile:o.aile,eba:o.eba,n:o.eba?.length,rapor:o.rapor}}''')
             print('  cikti',json.dumps(r,ensure_ascii=False)[:1500])
-            d=await pg.evaluate('''async()=>{const g=__g;g.cikti();for(let i=0;i<120&&!g.st.a4k;i++){await new Promise(r=>setTimeout(r,200));if(document.querySelector('[data-x=pdf]')&&!document.querySelector('[data-x=pdf]').disabled)break}return g.st.a4?g.st.a4.toDataURL('image/jpeg',.8):null}''')
+            d=await pg.evaluate('''async()=>{const g=__g;g.st.a4=null;g.st.cb='a4';g.cikti();for(let i=0;i<120;i++){await new Promise(r=>setTimeout(r,200));if(document.querySelector('#met .b1')&&!document.querySelector('#met .b1').disabled)break}return g.st.a4?g.st.a4.toDataURL('image/jpeg',.8):null}''')
             import base64
             if d: open(f"{CIKTI}/l_{c['id']}_a4.jpg",'wb').write(base64.b64decode(d.split(',')[1]))
             await pg.screenshot(path=f"{CIKTI}/l_{c['id']}_3.png")
             if c.get('pdf'):
-                await pg.evaluate("async()=>{document.querySelector('[data-x=pdf]').click();await new Promise(r=>setTimeout(r,900))}")
+                await pg.evaluate("async()=>{document.querySelector('#met .b1').click();await new Promise(r=>setTimeout(r,900))}")
                 s=await pg.evaluate('window.__saved.pop()');open(f'{CIKTI}/'+s[0],'wb').write(base64.b64decode(s[1]));print('  pdf',s[0],len(s[1])*3//4)
         await b.close()
 asyncio.run(main())

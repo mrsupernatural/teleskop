@@ -6,7 +6,7 @@ KOK=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IDS=sys.argv[1].split(',');OUT=sys.argv[2];ADIM=int(sys.argv[3]) if len(sys.argv)>3 else 2000
 W,H=(int(sys.argv[4]),int(sys.argv[5])) if len(sys.argv)>5 else (960,600)
 JS='''async([ids,every])=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),R=[],rows=[];const cap=document.querySelector('.cap')||document.querySelector('#cap');
-for(const id of ids){const o=JSON.parse(JSON.stringify([...__g.ORNEK,...__g.HAZIR].find(o=>o.id==id)));__g.st.duvar[o.cocuk]=[{...o,tarih:'28 Aralık'}];__g.panoAc(o.cocuk);await W(700);__g.odaAc(0);
+for(const id of ids){const o=JSON.parse(JSON.stringify([...__g.ORNEK,...__g.HAZIR].find(o=>o.id==id)));const pn=__g.pano1(o.cocuk,[{...o,tarih:'28 Aralık',uid:undefined}]);__g.st.panolar.push(pn);__g.panoAc(pn.L[0]);await W(700);__g.izle(0);
  const cv=document.querySelector('#gl'),box=document.querySelector('#stage').getBoundingClientRect();let t=0,last=-1e9,ask=0,steps=[],prev='';const row=[];
  for(;t<60000;){__g.tick(16);t+=16;await new Promise(r=>setTimeout(r));const c=cap?.textContent||'';if(c&&c!=prev){prev=c;steps.push([c,+(t/1000).toFixed(1)])}
   const b=[...document.querySelectorAll('.baski button')].find(b=>b.offsetParent&&/Göster/.test(b.textContent)),end=!document.querySelector('.baski .iz').hidden;
