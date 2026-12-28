@@ -1,10 +1,10 @@
 /* rules that are checked by code, whoever wrote the text */
-import {KOD,kod,yasAd} from './veri.js';import {KIDS,ORNEKSINIF} from './cast.js';
+import {KOD,kod,yasAd} from './veri.js';import {KIDS,ORNEKSINIF} from './cast.js';import {adKur,adBul,ku} from './cozumle.js';
 export const kucuk=s=>String(s||'').toLocaleLowerCase('tr');
 export const nz=s=>kucuk(s).replace(/[^\p{L}\p{N}\s]/gu,'').replace(/\s+/g,' ').trim();
 const kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 /* where a phrase stands in a text, whatever the capitals and commas */
-export const bul=(metin,parca)=>{const w=nz(parca).split(' ').filter(Boolean);if(!w.length)return null;const m=new RegExp(w.map(kac).join('[^\\p{L}\\p{N}]+'),'u').exec(kucuk(metin));return m?[m.index,m.index+m[0].length]:null};
+export const bul=(metin,parca)=>{const w=nz(parca).split(' ').filter(Boolean);if(!w.length)return null;const m=new RegExp(w.map(x=>[...x].map(kac).join('[’\'´`]?')).join('[^\\p{L}\\p{N}]+'),'u').exec(kucuk(metin));return m?[m.index,m.index+m[0].length]:null};
 export const cevap=q=>q.c?q.c.join(', '):q.yaz||'';
 export const tumu=o=>[o.not,...o.sorular.map(cevap)].join(' | ');
 export const tirnak=s=>[...String(s||'').matchAll(/“([^”]+)”/g)].map(m=>m[1]);
@@ -17,24 +17,28 @@ const SONEK="(?:[’']?(?:y?l[ae]|n?[dt][ae]n?|n?[ıiuü]n|[yn]?[ıiuüae]|s[ıi
 const buyut=s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);
 const TAKASI=Object.fromEntries(ORNEKSINIF.map(k=>[k.id,k.ad]));
 /* who the note names, in the order of the note: the first one is the child the record belongs to */
-export const kimler=t=>KIDS.map(k=>[k.id,kucuk(t).search(new RegExp('(?<!\\p{L})'+kucuk(k.ad)+SONEK,'u'))]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+/* a name is found with its endings, softened (toprağa) or typed without Turkish letters (gunes) */
+const KEL=/\p{L}+(?:[’']\p{L}+)?/gu,adi=(w,ids)=>adBul(ku(w),adKur(ids?KIDS.filter(k=>ids.includes(k.id)):KIDS),w.toLocaleLowerCase('tr'));
+export const kimler=t=>[...new Set([...String(t).matchAll(KEL)].map(m=>adi(m[0])?.id).filter(Boolean))];
 export const maske=(ids,t)=>{const m={},var_=new Set(KIDS.map(k=>kucuk(k.ad)));for(const id of ids){const ad=KIDS.find(k=>k.id==id)?.ad;if(!ad)continue;const L=TAKMA[id]&&buyut(kucuk(ad))==TAKASI[id]?TAKMA[id]:[...benzer(ad),...Object.values(HAVUZ).flat()];m[id]=L.find(x=>!kucuk(t).includes(kucuk(x))&&!var_.has(kucuk(x))&&!Object.values(m).includes(x))||L[0]}return m};
 const degis=(s,a,b)=>[[a,b],[kucuk(a),kucuk(b)],[a.toLocaleUpperCase('tr'),b.toLocaleUpperCase('tr')]].reduce((t,[x,y])=>t.replace(new RegExp('(?<!\\p{L})'+x,'gu'),y),s);
-export const gizle=(s,m)=>Object.entries(m).reduce((t,[id,y])=>degis(t,KIDS.find(k=>k.id==id).ad,y),String(s));
+export const gizle=(s,m)=>{const ids=Object.keys(m);return String(s).replace(KEL,w=>{const a=adi(w,ids);if(!a)return w;const u=KIDS.find(k=>k.id==a.id).ad.split(' ')[0].length,y=m[a.id];return(/^\p{Lu}/u.test(w)?y:kucuk(y))+w.slice(u)})};
 export const ac=(v,m)=>typeof v=='string'?Object.entries(m).reduce((t,[id,y])=>degis(t,y,KIDS.find(k=>k.id==id).ad),v):Array.isArray(v)?v.map(x=>ac(x,m)):v&&typeof v=='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,ac(x,m)])):v;
 /* the wall sheet carries no names: words that are a child's name are left out of the captions */
-export const adVar=s=>KIDS.some(k=>new RegExp('(?<!\\p{L})'+kucuk(k.ad)+SONEK,'u').test(kucuk(s)));
+export const adVar=s=>[...String(s).matchAll(KEL)].some(m=>adi(m[0]));
 export const adsiz=s=>{const w=String(s).split(/\s+/).filter(x=>!adVar(x));return w.join(' ')||String(s)};
 /* a child's words when they hold a name: the name becomes three dots */
-export const noktali=s=>String(s||'').replace(new RegExp('(?<!\\p{L})(?:'+KIDS.map(k=>k.ad+'|'+kucuk(k.ad)).join('|')+')(?:[’\']?\\p{L}{0,4})(?!\\p{L})','gu'),'…');
+export const noktali=s=>String(s||'').replace(KEL,w=>adi(w)?'…':w);
 /* a phrase from the note as a caption: no name, a capital, an apostrophe after a number */
 export const altyazi=s=>buyut(adsiz(s)).replace(/(\d) (y?[ea]|[dt][ea]n?|[ıiuü]|n[ıiuü]n)(?!\p{L})/gu,'$1’$2');
 /* the same sentence without names, with the Turkish endings kept: "Deniz’in kulesi" becomes "bir arkadaşımızın kulesi".
    yer: 'pano' (the wall), 'eba' (the child's own file) or 'aile' (the child's name stays, friends lose theirs) */
 const EK=[[/^n?[ıiuü]n$/,1],[/^[yn]?[ıiuü]$/,2],[/^[yn]?[ae]$/,3],[/^n?[dt][ae]n$/,4],[/^n?[dt][ae]$/,5],[/^y?l[ae]$/,6]],
  BIZ=['bir arkadaşımız','bir arkadaşımızın','bir arkadaşımızı','bir arkadaşımıza','bir arkadaşımızdan','bir arkadaşımızda','bir arkadaşımızla'],O=['','onun','onu','ona','ondan','onda','onunla'],ARK=['bir arkadaşı','bir arkadaşının','bir arkadaşını','bir arkadaşına','bir arkadaşından','bir arkadaşında','bir arkadaşıyla'];
-export const adsizla=(s,ana,yer='pano')=>{const gor=[];let t=String(s||'').replace(new RegExp('(?<!\\p{L})('+KIDS.map(k=>k.ad).join('|')+')(?:[’\']([\\p{L}]+))?(?!\\p{L})','gu'),(m,ad,ek)=>{const id=KIDS.find(k=>k.ad==ad).id,j=ek?(EK.find(([r])=>r.test(ek))||[0,0])[1]:0;if(yer=='aile')return id==ana?m:ARK[j];if(yer=='eba')return id==ana?O[j]:ARK[j];const i=gor.indexOf(id);if(i>=0)return gor.length>1?BIZ[j].replace('bir',i?'öbür':'ilk'):O[j];gor.push(id);return(gor.length>1?'başka ':'')+BIZ[j]});
+export const adsizla=(s,ana,yer='pano')=>{const gor=[];let t=String(s||'').replace(KEL,m=>{const A=/^\p{Lu}/u.test(m)&&adi(m);if(!A)return m;const id=A.id,ek=m.slice(KIDS.find(k=>k.id==id).ad.split(' ')[0].length).replace(/^[’']/,''),j=ek?(EK.find(([r])=>r.test(ek))||[0,0])[1]:0;if(yer=='aile')return id==ana?m:ARK[j];if(yer=='eba')return id==ana?O[j]:ARK[j];const i=gor.indexOf(id);if(i>=0)return gor.length>1?BIZ[j].replace('bir',i?'öbür':'ilk'):O[j];gor.push(id);return(gor.length>1?'başka ':'')+BIZ[j]});
  return t.replace(/\s+/g,' ').replace(/ ([.,!?…])/g,'$1').trim().replace(/(^|[.!?…] +)(\p{Ll})/gu,(m,a,b)=>a+b.toLocaleUpperCase('tr'))};
+/* a record read in one breath: the same child is not named again at the head of the next sentence */
+export const akici=L=>{let once=null;return L.map(x=>{const w=/^\p{L}+/u.exec(x)?.[0],a=w&&KIDS.find(k=>k.ad.split(' ')[0]==w&&!/^[’']/.test(x.slice(w.length)))?.id;if(!a){once=/^[“\p{L}]/u.test(x)?once:null;return x}const ayni=a==once;once=a;const k=x.slice(w.length+1);return ayni?k.charAt(0).toLocaleUpperCase('tr')+k.slice(1):x})};
 const YARGI=/yaramaz|şımar|tembel|hiperaktif|dikkat eksikli|otizm|otistik|saldırgan|problemli|zeki|çok başarılı|geri kal|gelişim geri|normal değil|uslu|akıllı|tatlıydı|kalplidir|yardımsever/;
 export const denetle=o=>{const t=tumu(o),n=nz(t),L=[],ek=(ok,m)=>L.push([ok,m]);const q=o.gorulen.flatMap(tirnak);
  ek(q.every(x=>n.includes(nz(x))),q.length?'Tırnak içindeki söz sizin yazdığınız söz.':'Kayıtta tırnaklı söz yok, çünkü siz yazmadınız.');
