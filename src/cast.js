@@ -15,6 +15,8 @@ const O=(ad,style,hair,skin,x)=>({ad,look:{adult:1,s:1.26,style,hair,skin,shoe:'
 export const OGR=[O('Erkek öğretmen','bald','#3a2519','#dfa97f',{muscle:1,top:'#26407f',trim:'#f3ede0',legs:'#5b6072'}),O('Kadın öğretmen','bob','#4b2c1a','#eec19a',{tunic:1,top:'#2f8f88',trim:'#216b66',legs:'#3a3f55'})];
 export const TEACHER={id:'ogretmen',ad:'Öğretmen',look:OGR[0].look};
 export const SIMGE=['damla','dalga','gunes','balik','filiz','bulut','yaprak','pervane','yildiz','ay','elma','kelebek','mantar','cicek','semsiye','top','kayik','ucurtma','kiraz','ugur','kalem','anahtar','kedi','kus','armut','ev','balon','tren','havuc','kar'];
+/* a child the note mentions without a name ("arkadaşı", "başka bir çocuk"): stands in the scene unpainted and without a symbol, so it cannot be taken for anybody in the class */
+export const ARKADAS={id:'arkadas',ad:'Arkadaşı',look:{...FIGUR[4],...GIYSI[0]}};
 /* the class of whoever uses the page. The list itself never changes place, so everyone who holds it sees the new class */
 export const kurSinif=(L,ogr=0)=>{KIDS.splice(0,KIDS.length,...L.map(c=>c.look?c:{...cocuk(c.id,c.ad,c.sym,c.fig%FIGUR.length,c.giy%GIYSI.length)}));TEACHER.look=(OGR[ogr]||OGR[0]).look};
-export const kid=id=>KIDS.find(k=>k.id==id)||(id=='ogretmen'?TEACHER:null);
+export const kid=id=>KIDS.find(k=>k.id==id)||(id=='ogretmen'?TEACHER:id=='arkadas'?ARKADAS:null);

@@ -60,8 +60,20 @@ Amaç: Herhangi bir okul öncesi öğretmeni kendi notunu girsin, an canlansın,
 | 100 kısa not | %97,3 | %0,9 | %1,8 | %4,4 |
 | 60 uzun not | %87,1 | %5,9 | %6,9 | %12,0 |
 | 40 uzun not (düzeltmelerden sonra) | %86,9 | %6,6 | %6,6 | %8,6 |
+| Yayımlanmış araştırmalardan 44 gözlem cümlesi | %79,2 | %7,5 | %13,2 | %32,3 |
+| Başka iki araştırmadan 32 cümle (düzeltmelerden sonra) | %89,6 | %0 | %8,3 | %6,5 |
 
-Uzun notlarda yüz hareketten 87'si doğru okunuyor. Yanlışlar kayıttan önceki listede görünür, öğretmen orada düzeltir. Bütün notlar uydurma, gerçek öğretmen notuyla ölçülmedi.
+Uzun notlarda yüz hareketten 87'si doğru okunuyor. Yanlışlar kayıttan önceki listede görünür, öğretmen orada düzeltir.
+
+İlk üç satır uydurma nottur, son iki satır araştırmalarda geçen gözlem cümleleridir (repoda yok). Gerçek yazıda kurallar önce çok daha kötü çalıştı: adı yazılmayan kişilerin ("arkadaşı", "bir çocuk", "öğretmenimiz") yaptığı işler çocuğa yazılıyordu. Düzeltildikten sonra hiç görülmemiş 32 cümlede yanlış %6,5'e indi. Cümle sayısı az, gerçek öğretmen notlarıyla ölçüm hâlâ gerekli.
+
+Gerçek yazıdan çıkan düzeltmeler:
+
+- [x] Notta adı yazmayan çocuk sahnede beyaz ve simgesiz durur, sınıftan kimse sanılmaz. Çoğul kişiler ("herkes", "çocuklar") ve ana baba sahneye girmez.
+- [x] Yazım önerisi: "cocuk", "yanlıs", "yerıne" gibi sözler için düzeltme önerilir, öğretmen isterse uygular. Tırnak içindeki söz değişmez.
+- [x] Pano resmi en son hareketi değil, çocuğun sözünü ya da arkadaşıyla olan anı seçer.
+- [x] "Yan yana" kartında notun tamamı tekrar etmez: nasıl başladı, sonunda ne yaptı.
+- [x] Figürler iç içe geçmez (`python3 testler/mesafe.py`), koşma ve zıplama hareket hâlinde görünür.
 
 ### Baştan değerlendirme (29 Aralık)
 - [x] Örnek sınıfta yazılanın saklanmadığı not kutusunun üstünde yazar.
