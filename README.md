@@ -20,7 +20,7 @@ npm install
 npm run build
 ```
 
-`dist/index.html` tek başına açılan tam sayfadır. İnternet istemez, hazır örneklerle çalışır. Kendi notunu yazma kısmı şimdilik yalnızca Claude içindeki sürümde açık.
+`dist/index.html` tek başına açılan tam sayfadır. İnternet istemez. Öğretmenin notunu sayfanın içindeki kurallar okur (`src/cozumle.js`, `src/yerel.js`), yapay zekâ gerekmez. Claude içinde açılınca bir not isteğe bağlı olarak Claude ile de hazırlanabilir.
 
 ## Klasörler
 

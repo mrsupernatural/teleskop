@@ -46,9 +46,38 @@ Amaç: Herhangi bir okul öncesi öğretmeni kendi notunu girsin, an canlansın,
 - [ ] Bakanlığın aylık planına aktarma biçimi öğretmenlere sorulacak.
 - [ ] Tekerlekli sandalyeli figür: bütün yürüme hareketleri değişmeli.
 
+### Yapay zekâsız yol (29 Aralık)
+- [x] Notu sayfanın içindeki kurallar okur. Hiçbir şey dışarı gitmez, internetsiz çalışır, not başına ücret yoktur.
+- [x] Öğretmen kayıttan önce bütün hareketleri görür: değiştirir, gizler, eksik olanı ekler. Emin olunmayan hareket sorulur.
+- [x] Öğretmenin seçimi aynı fiil için hatırlanır.
+- [x] Yorumu, sonraki adımı ve pano başlığını öğretmen yazar. Kodlar sözcüklere göre önerilir, işaretsiz gelir.
+- [x] Claude isteğe bağlı.
+
+Ölçüm, kuralların daha önce görmediği uydurma notlarla, her biri bir kez:
+
+| Notlar | Doğru | Sordu | Kaçırdı | Gösterilenlerde yanlış |
+| --- | --- | --- | --- | --- |
+| 100 kısa not | %97,3 | %0,9 | %1,8 | %4,4 |
+| 60 uzun not | %87,1 | %5,9 | %6,9 | %12,0 |
+| 40 uzun not (düzeltmelerden sonra) | %86,9 | %6,6 | %6,6 | %8,6 |
+
+Uzun notlarda yüz hareketten 87'si doğru okunuyor. Yanlışlar kayıttan önceki listede görünür, öğretmen orada düzeltir. Bütün notlar uydurma, gerçek öğretmen notuyla ölçülmedi.
+
+### Baştan değerlendirme (29 Aralık)
+- [x] Örnek sınıfta yazılanın saklanmadığı not kutusunun üstünde yazar.
+- [x] Yazarken yorum sözü ve sınıf listesinde olmayan ad haber verilir.
+- [x] Onaylanan kayıt yeniden açılıp düzeltilir, pano ve metinler de değişir.
+- [x] Bir önceki kayıtta yazılan "bundan sonra" adımı aynı çocuk için yeni not yazarken görünür.
+- [x] Sekiz nottan sonra ve ayda bir yedek hatırlatılır. Yarım kalan not kapanınca kaybolmaz.
+- [x] Başka çocuğun notunda geçen çocuk Bu ay ekranında kesik çizgili görünür.
+- [x] Aile notu ve EBA metni düzeltilebilir.
+- [x] Bütün ekranlar erişilebilirlik denetiminden geçti (axe).
+- [ ] Bütün sınıf hakkında not: şimdilik her not bir çocuğa bağlı.
+- [ ] Nota ürün fotoğrafı ekleme: şimdilik yalnızca panoda.
+
 ## 2. Aşama
 
-- Yapay zekâ bağlantısı kendi sunucumuzdan. Not başına ücret ölçülür, günlük sınır konur.
+- Yapay zekâ gerekirse kendi sunucumuzdan. Önce gerçek notlarla kuralların yetip yetmediğine bakılır.
 - Ses.
 - Birkaç oyun kalıbı.
 - Notların birden çok cihazda görünmesi. Okul izni, KVKK ve Bakanlığın onay koşulları netleşmeden başlanmaz.
@@ -63,6 +92,7 @@ Amaç: Herhangi bir okul öncesi öğretmeni kendi notunu girsin, an canlansın,
 
 ## Bilmediklerimiz
 
+- Gerçek öğretmen notlarını kurallar ne kadar doğru okuyor?
 - Gerçek Claude cevabıyla notlar doğru canlanıyor mu?
 - Başka bir öğretmen bunu kullanmak ister mi?
 - Notu yazıp onaylamak kaç dakika sürüyor?
