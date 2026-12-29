@@ -4,7 +4,7 @@ const AD={y:['yagmur','Yağmur'],d:['deniz','Deniz'],g:['gunes','Güneş'],n:['n
 const g=process.argv[2]||'calisma',V=process.argv[3]=='-v',D=JSON.parse(fs.readFileSync(new URL(`./notlar_${g}.json`,import.meta.url)));
 const YALIN=process.argv.includes('--harfsiz'),yalin=s=>[...s].map(c=>({ı:'i',İ:'I',ğ:'g',Ğ:'G',ş:'s',Ş:'S',ç:'c',Ç:'C',ö:'o',Ö:'O',ü:'u',Ü:'U'})[c]||c).join('');
 const c={hareket:0,dogru:0,sordu:0,kacti:0,yanlis:0,yanlisKim:0,bilinmez:0,bilinmezSordu:0,bilinmezSustu:0,gereksiz:0,tahmin:0,kimeVar:0,kimeDogru:0,tamNot:0,sessizHata:0};
-for(const x of D){const B=x.adim.map(s=>({...s,kim:s.kim.map(id),kime:s.kime&&id(s.kime)})),{adim:P}=cozumle(YALIN?yalin(x.not):x.not,L);
+for(const x of D){const B=x.adim.map(s=>({...s,kim:s.kim.map(id),kime:s.kime&&id(s.kime)})),{adim:P0}=cozumle(YALIN?yalin(x.not):x.not,L),P=P0.filter(s=>!s.dis);
  const kimO=(a,b)=>!a.kim.length||!b.kim.length&&b.yap=='yikilir'||a.kim.some(k=>b.kim.includes(k)),es=(a,b)=>a.yap==b.yap?(kimO(a,b)?3:1.2):b.yap=='?'?1:0;
  const m=B.length,n=P.length,M=Array.from({length:m+1},()=>Array(n+1).fill(0));for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const e=es(B[i-1],P[j-1]);M[i][j]=Math.max(M[i-1][j],M[i][j-1],e?M[i-1][j-1]+e:0)}
  const E=new Map(),J=new Set();for(let i=m,j=n;i&&j;){const e=es(B[i-1],P[j-1]);if(e&&Math.abs(M[i][j]-(M[i-1][j-1]+e))<1e-6){E.set(i-1,j-1);J.add(j-1);i--;j--}else if(M[i-1][j]>=M[i][j-1])i--;else j--}

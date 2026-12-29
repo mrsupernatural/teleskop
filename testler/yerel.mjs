@@ -8,7 +8,7 @@ const N=[...JSON.parse(fs.readFileSync('testler/notlar_calisma.json')),...JSON.p
 const yn=process.argv.indexOf('--not');if(yn>0)N.splice(0,N.length,{not:process.argv[yn+1]});let i=0,bos=0;const {kimler}=await import(f);
 for(const q of N){const m=q.not||q.n||q.m;i++;try{const k=kimler(m)[0]||KIDS[0].id,n={id:'n',k,kim:[k],m,yer:['blok','sanat','','acik','fen'][i%5],etk:'',a:[]},r=oku1(n);let o={cocuk:k,not:m,...r};
  for(const s of o.sorular){if(s.y)s.c=[s.sec[0]];else if(s.soz&&i%3==0)s.yaz='ben de yapmak istiyorum';else if(s.ben)s.yaz='Yanında durdum'}
- if(!o.adimlar.length){bos++;continue}
+ if(!o.adimlar.some(a=>a.yap!='-')&&!o.sorular.some(q=>q.y)){bos++;continue}
  o=kayit1(o,n);cikti1(o,n,'3 Aralık');const T=nz(tumu(o));
  for(const s of o.sahne.adimlar){if(!bul(tumu(o),s.alinti))er(m,'alıntı notta yok: '+s.alinti);if(!FIIL[s.yap])er(m,'adı olmayan hareket '+s.yap);if(s.soz&&!T.includes(nz(s.soz)))er(m,'söz notta yok: '+s.soz);if(!s.kim)er(m,'kim yok');if(s.satir<0||s.satir>=o.gorulen.length)er(m,'satır yok')}
  for(const x of o.gorulen.flatMap(tirnak))if(!T.includes(nz(x)))er(m,'tırnaktaki söz notta yok: '+x);
