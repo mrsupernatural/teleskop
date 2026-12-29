@@ -1,0 +1,653 @@
+[
+{
+"not": "Sabah çemberinde Bulut tatilde denize girdiğini anlattı, sonra sözü Defne'ye verdi.",
+"adim": [
+{
+"kim": [
+"b"
+],
+"yap": "soyle"
+},
+{
+"kim": [
+"b"
+],
+"yap": "?"
+}
+]
+},
+{
+"not": "Yağmur boyasını bitirince fırçasını yıkadı ve yerine astı.",
+"adim": [
+{
+"kim": [
+"y"
+],
+"yap": "?"
+},
+{
+"kim": [
+"y"
+],
+"yap": "koy"
+}
+]
+},
+{
+"not": "Poyraz domino taşlarını yan yana dizdi. İlkine dokununca hepsi devrildi, güldü.",
+"adim": [
+{
+"kim": [
+"p"
+],
+"yap": "diz"
+},
+{
+"kim": [
+"p"
+],
+"yap": "?"
+},
+{
+"kim": [
+"p"
+],
+"yap": "gul"
+}
+]
+},
+{
+"not": "Deniz büyüteçle karıncaları inceledi ve arkadaşlarını çağırdı.",
+"adim": [
+{
+"kim": [
+"d"
+],
+"yap": "incele"
+},
+{
+"kim": [
+"d"
+],
+"yap": "cagir"
+}
+]
+},
+{
+"not": "Güneş Toprak'ın çizdiği resme baktı, \"çok güzel olmuş\" dedi.",
+"adim": [
+{
+"kim": [
+"g"
+],
+"yap": "bak"
+},
+{
+"kim": [
+"g"
+],
+"yap": "soyle"
+}
+]
+},
+{
+"not": "Nehir kurabiyesini ikiye böldü ve yarısını Yağmur'a verdi.",
+"adim": [
+{
+"kim": [
+"n"
+],
+"yap": "?"
+},
+{
+"kim": [
+"n"
+],
+"yap": "ver",
+"kime": "y"
+}
+]
+},
+{
+"not": "Defne salıncakta sallanırken şarkı söyledi.",
+"adim": [
+{
+"kim": [
+"f"
+],
+"yap": "sarki"
+}
+]
+},
+{
+"not": "Bulut merdivenden inerken elimi tuttu.",
+"adim": [
+{
+"kim": [
+"b"
+],
+"yap": "el_tut",
+"kime": "o"
+}
+]
+},
+{
+"not": "Toprak oyundan çıkınca kollarını bağlayıp köşeye geçti, bir süre konuşmadı.",
+"adim": [
+{
+"kim": [
+"t"
+],
+"yap": "kol_bagla"
+},
+{
+"kim": [
+"t"
+],
+"yap": "yuru"
+}
+]
+},
+{
+"not": "Yağmur rüzgarda uçan şapkasının peşinden koştu ve onu yakaladı.",
+"adim": [
+{
+"kim": [
+"y"
+],
+"yap": "kos"
+},
+{
+"kim": [
+"y"
+],
+"yap": "tut"
+}
+]
+},
+{
+"not": "Poyraz sınıfa girerken \"günaydın\" diyerek herkese el salladı.",
+"adim": [
+{
+"kim": [
+"p"
+],
+"yap": "soyle"
+},
+{
+"kim": [
+"p"
+],
+"yap": "el_salla"
+}
+]
+},
+{
+"not": "Deniz topu iki eliyle tuttu, başının üstünden Güneş'e attı.",
+"adim": [
+{
+"kim": [
+"d"
+],
+"yap": "tut"
+},
+{
+"kim": [
+"d"
+],
+"yap": "at",
+"kime": "g"
+}
+]
+},
+{
+"not": "Güneş kitabın kapağına bakıp içinde ne olabileceğini tahmin etti.",
+"adim": [
+{
+"kim": [
+"g"
+],
+"yap": "bak"
+},
+{
+"kim": [
+"g"
+],
+"yap": "?"
+}
+]
+},
+{
+"not": "Nehir su dolu kovayı devirmeden bahçenin sonuna kadar taşıdı.",
+"adim": [
+{
+"kim": [
+"n"
+],
+"yap": "tasi"
+}
+]
+},
+{
+"not": "Defne müzik durunca heykel oldu, müzik başlayınca dans etti.",
+"adim": [
+{
+"kim": [
+"f"
+],
+"yap": "dans"
+}
+]
+},
+{
+"not": "Bulut legolardan köprü yaptı ve arabasını üstünden geçirdi.",
+"adim": [
+{
+"kim": [
+"b"
+],
+"yap": "?"
+},
+{
+"kim": [
+"b"
+],
+"yap": "sur"
+}
+]
+},
+{
+"not": "Toprak ağlayan Defne'nin yanına oturdu, sırtını okşadı.",
+"adim": [
+{
+"kim": [
+"t"
+],
+"yap": "otur"
+},
+{
+"kim": [
+"t"
+],
+"yap": "?"
+}
+]
+},
+{
+"not": "Yağmur \"ben altı yaşındayım\" deyip parmaklarıyla altıyı gösterdi.",
+"adim": [
+{
+"kim": [
+"y"
+],
+"yap": "soyle"
+},
+{
+"kim": [
+"y"
+],
+"yap": "goster"
+}
+]
+},
+{
+"not": "Poyraz çöpünü çöp kutusuna attı ve ellerini yıkamaya gitti.",
+"adim": [
+{
+"kim": [
+"p"
+],
+"yap": "at"
+},
+{
+"kim": [
+"p"
+],
+"yap": "yuru"
+}
+]
+},
+{
+"not": "Deniz yapbozda zorlandı, \"yardım eder misin\" diye Nehir'e sordu.",
+"adim": [
+{
+"kim": [
+"d"
+],
+"yap": "soyle",
+"kime": "n"
+}
+]
+},
+{
+"not": "Güneş hamuru yuvarlayıp solucan yaptı, sonra ezdi.",
+"adim": [
+{
+"kim": [
+"g"
+],
+"yap": "yuvarla"
+},
+{
+"kim": [
+"g"
+],
+"yap": "?"
+}
+]
+},
+{
+"not": "Nehir tekerlemeyi söylerken ellerini çırptı.",
+"adim": [
+{
+"kim": [
+"n"
+],
+"yap": "sarki"
+},
+{
+"kim": [
+"n"
+],
+"yap": "alkisla"
+}
+]
+},
+{
+"not": "Defne tüneli görünce durdu, içine bakıp emekleyerek girdi.",
+"adim": [
+{
+"kim": [
+"f"
+],
+"yap": "bak"
+},
+{
+"kim": [
+"f"
+],
+"yap": "emekle"
+}
+]
+},
+{
+"not": "Bulut arkadaşının yere düşen beresini alıp başına taktı.",
+"adim": [
+{
+"kim": [
+"b"
+],
+"yap": "al"
+},
+{
+"kim": [
+"b"
+],
+"yap": "?"
+}
+]
+},
+{
+"not": "Toprak tuvaletten çıkınca sifonu çekmeyi hatırladı.",
+"adim": []
+},
+{
+"not": "Yağmur çizgiden çıkmadan sona kadar yürüdü, arkadaşları alkışladı.",
+"adim": [
+{
+"kim": [
+"y"
+],
+"yap": "denge"
+}
+]
+},
+{
+"not": "Poyraz davulu bırakıp marakası aldı ve salladı.",
+"adim": [
+{
+"kim": [
+"p"
+],
+"yap": "birak"
+},
+{
+"kim": [
+"p"
+],
+"yap": "al"
+},
+{
+"kim": [
+"p"
+],
+"yap": "cal"
+}
+]
+},
+{
+"not": "Deniz bebeği battaniyeye sarıp uyuttu, \"sessiz olun\" diye fısıldadı.",
+"adim": [
+{
+"kim": [
+"d"
+],
+"yap": "?"
+},
+{
+"kim": [
+"d"
+],
+"yap": "?"
+},
+{
+"kim": [
+"d"
+],
+"yap": "fisilda"
+}
+]
+},
+{
+"not": "Güneş bardağına kendi suyunu koydu, dökülünce peçeteyle sildi.",
+"adim": [
+{
+"kim": [
+"g"
+],
+"yap": "dok"
+},
+{
+"kim": [
+"g"
+],
+"yap": "sil"
+}
+]
+},
+{
+"not": "Nehir Bulut'un kulağına bir şey fısıldadı, ikisi de güldü.",
+"adim": [
+{
+"kim": [
+"n"
+],
+"yap": "fisilda",
+"kime": "b"
+},
+{
+"kim": [
+"n",
+"b"
+],
+"yap": "gul"
+}
+]
+},
+{
+"not": "Defne masanın altına giren topu uzanıp aldı.",
+"adim": [
+{
+"kim": [
+"f"
+],
+"yap": "al"
+}
+]
+},
+{
+"not": "Toprak yaprakları toplayıp büyükten küçüğe sıraladı.",
+"adim": [
+{
+"kim": [
+"t"
+],
+"yap": "topla"
+},
+{
+"kim": [
+"t"
+],
+"yap": "diz"
+}
+]
+},
+{
+"not": "Yağmur öğle yemeğinde bezelyelerini saydı, on ikiye kadar geldi.",
+"adim": [
+{
+"kim": [
+"y"
+],
+"yap": "say"
+}
+]
+},
+{
+"not": "Poyraz Deniz'le aynı topa uzandı. Deniz bırakmadı, Poyraz topu çekti.",
+"adim": [
+{
+"kim": [
+"p"
+],
+"yap": "?"
+},
+{
+"kim": [
+"d"
+],
+"yap": "vermez"
+},
+{
+"kim": [
+"p"
+],
+"yap": "cek"
+}
+]
+},
+{
+"not": "Güneş mikrofonu alıp arkadaşlarına şiir okudu.",
+"adim": [
+{
+"kim": [
+"g"
+],
+"yap": "al"
+},
+{
+"kim": [
+"g"
+],
+"yap": "oku"
+}
+]
+},
+{
+"not": "Nehir kapıya gelen babasına koşup sarıldı.",
+"adim": [
+{
+"kim": [
+"n"
+],
+"yap": "kos"
+},
+{
+"kim": [
+"n"
+],
+"yap": "sarilmak"
+}
+]
+},
+{
+"not": "Defne iki parçayı yan yana tuttu, \"bunlar aynı\" dedi.",
+"adim": [
+{
+"kim": [
+"f"
+],
+"yap": "tut"
+},
+{
+"kim": [
+"f"
+],
+"yap": "soyle"
+}
+]
+},
+{
+"not": "Bulut sandalyeden düştü ama ağlamadı, kalkıp oyununa devam etti.",
+"adim": [
+{
+"kim": [
+"b"
+],
+"yap": "dus"
+},
+{
+"kim": [
+"b"
+],
+"yap": "kalk"
+}
+]
+},
+{
+"not": "Toprak yeni gelen Yağmur'a oyuncakların yerini gösterdi.",
+"adim": [
+{
+"kim": [
+"t"
+],
+"yap": "goster",
+"kime": "y"
+}
+]
+},
+{
+"not": "Deniz bahçede bulduğu taşı cebine koydu, sonra çıkarıp bana gösterdi.",
+"adim": [
+{
+"kim": [
+"d"
+],
+"yap": "koy"
+},
+{
+"kim": [
+"d"
+],
+"yap": "?"
+},
+{
+"kim": [
+"d"
+],
+"yap": "goster",
+"kime": "o"
+}
+]
+}
+]
