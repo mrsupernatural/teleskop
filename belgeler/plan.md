@@ -46,9 +46,50 @@ Amaç: Herhangi bir okul öncesi öğretmeni kendi notunu girsin, an canlansın,
 - [ ] Bakanlığın aylık planına aktarma biçimi öğretmenlere sorulacak.
 - [ ] Tekerlekli sandalyeli figür: bütün yürüme hareketleri değişmeli.
 
+### Yapay zekâsız yol (29 Aralık)
+- [x] Notu sayfanın içindeki kurallar okur. Hiçbir şey dışarı gitmez, internetsiz çalışır, not başına ücret yoktur.
+- [x] Öğretmen kayıttan önce bütün hareketleri görür: değiştirir, gizler, eksik olanı ekler. Emin olunmayan hareket sorulur.
+- [x] Öğretmenin seçimi aynı fiil için hatırlanır.
+- [x] Yorumu, sonraki adımı ve pano başlığını öğretmen yazar. Kodlar sözcüklere göre önerilir, işaretsiz gelir.
+- [x] Claude isteğe bağlı.
+
+Ölçüm, kuralların daha önce görmediği uydurma notlarla, her biri bir kez:
+
+| Notlar | Doğru | Sordu | Kaçırdı | Gösterilenlerde yanlış |
+| --- | --- | --- | --- | --- |
+| 100 kısa not | %97,3 | %0,9 | %1,8 | %4,4 |
+| 60 uzun not | %87,1 | %5,9 | %6,9 | %12,0 |
+| 40 uzun not (düzeltmelerden sonra) | %86,9 | %6,6 | %6,6 | %8,6 |
+| Yayımlanmış araştırmalardan 44 gözlem cümlesi | %79,2 | %7,5 | %13,2 | %32,3 |
+| Başka iki araştırmadan 32 cümle (düzeltmelerden sonra) | %89,6 | %0 | %8,3 | %6,5 |
+
+Uzun notlarda yüz hareketten 87'si doğru okunuyor. Yanlışlar kayıttan önceki listede görünür, öğretmen orada düzeltir.
+
+İlk üç satır uydurma nottur, son iki satır araştırmalarda geçen gözlem cümleleridir (repoda yok). Gerçek yazıda kurallar önce çok daha kötü çalıştı: adı yazılmayan kişilerin ("arkadaşı", "bir çocuk", "öğretmenimiz") yaptığı işler çocuğa yazılıyordu. Düzeltildikten sonra hiç görülmemiş 32 cümlede yanlış %6,5'e indi. Cümle sayısı az, gerçek öğretmen notlarıyla ölçüm hâlâ gerekli.
+
+Gerçek yazıdan çıkan düzeltmeler:
+
+- [x] Notta adı yazmayan çocuk sahnede beyaz ve simgesiz durur, sınıftan kimse sanılmaz. Çoğul kişiler ("herkes", "çocuklar") ve ana baba sahneye girmez.
+- [x] Yazım önerisi: "cocuk", "yanlıs", "yerıne" gibi sözler için düzeltme önerilir, öğretmen isterse uygular. Tırnak içindeki söz değişmez.
+- [x] Pano resmi en son hareketi değil, çocuğun sözünü ya da arkadaşıyla olan anı seçer.
+- [x] "Yan yana" kartında notun tamamı tekrar etmez: nasıl başladı, sonunda ne yaptı.
+- [x] Figürler iç içe geçmez (`python3 testler/mesafe.py`), koşma ve zıplama hareket hâlinde görünür.
+
+### Baştan değerlendirme (29 Aralık)
+- [x] Örnek sınıfta yazılanın saklanmadığı not kutusunun üstünde yazar.
+- [x] Yazarken yorum sözü ve sınıf listesinde olmayan ad haber verilir.
+- [x] Onaylanan kayıt yeniden açılıp düzeltilir, pano ve metinler de değişir.
+- [x] Bir önceki kayıtta yazılan "bundan sonra" adımı aynı çocuk için yeni not yazarken görünür.
+- [x] Sekiz nottan sonra ve ayda bir yedek hatırlatılır. Yarım kalan not kapanınca kaybolmaz.
+- [x] Başka çocuğun notunda geçen çocuk Bu ay ekranında kesik çizgili görünür.
+- [x] Aile notu ve EBA metni düzeltilebilir.
+- [x] Bütün ekranlar erişilebilirlik denetiminden geçti (axe).
+- [ ] Bütün sınıf hakkında not: şimdilik her not bir çocuğa bağlı.
+- [ ] Nota ürün fotoğrafı ekleme: şimdilik yalnızca panoda.
+
 ## 2. Aşama
 
-- Yapay zekâ bağlantısı kendi sunucumuzdan. Not başına ücret ölçülür, günlük sınır konur.
+- Yapay zekâ gerekirse kendi sunucumuzdan. Önce gerçek notlarla kuralların yetip yetmediğine bakılır.
 - Ses.
 - Birkaç oyun kalıbı.
 - Notların birden çok cihazda görünmesi. Okul izni, KVKK ve Bakanlığın onay koşulları netleşmeden başlanmaz.
@@ -63,6 +104,7 @@ Amaç: Herhangi bir okul öncesi öğretmeni kendi notunu girsin, an canlansın,
 
 ## Bilmediklerimiz
 
+- Gerçek öğretmen notlarını kurallar ne kadar doğru okuyor?
 - Gerçek Claude cevabıyla notlar doğru canlanıyor mu?
 - Başka bir öğretmen bunu kullanmak ister mi?
 - Notu yazıp onaylamak kaç dakika sürüyor?

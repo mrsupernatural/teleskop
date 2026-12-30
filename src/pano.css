@@ -102,7 +102,7 @@
 #pn .bar{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;gap:4px;padding:0 14px;background:#221c44;color:#fff;font:600 16px/1 Playpen,sans-serif;z-index:20;overflow-x:auto;scrollbar-width:none}
 #pn .bar button{height:42px;padding:0 13px;border-radius:21px;white-space:nowrap;flex:none}
 #pn .bar button:hover{background:#3a3270}
-#pn .bar [aria-current]{background:var(--yellow);color:var(--ink)}
+#pn .bar [aria-current],#pn .bar [aria-current]:hover{background:var(--yellow);color:var(--ink)}
 #pn .bar .ar{width:42px;padding:0;display:grid;place-items:center}
 #pn .bar .ar svg{width:22px;height:22px}
 #pn .bar .kim{width:42px;padding:4px;display:grid;place-items:center;background:#fff3}

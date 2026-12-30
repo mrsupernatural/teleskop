@@ -1,0 +1,276 @@
+[
+{
+"not": "Defne kulesini kurarken başka bir çocuk bloğu istedi. Defne vermedi.",
+"adim": [
+{
+"kim": [
+"f"
+],
+"yap": "kule_yap"
+},
+{
+"kim": [
+"f"
+],
+"yap": "vermez"
+}
+]
+},
+{
+"not": "Bulut koşarken arkadaşı düştü. Bulut durup elini tuttu.",
+"adim": [
+{
+"kim": [
+"b"
+],
+"yap": "kos"
+},
+{
+"kim": [
+"b"
+],
+"yap": "el_tut"
+}
+]
+},
+{
+"not": "Güneş kedisi hastalandığı için ağladı.",
+"adim": [
+{
+"kim": [
+"g"
+],
+"yap": "agla"
+}
+]
+},
+{
+"not": "Öğretmenimiz karda düştü, Nehir'e şapkayı tutmasını söyledim, bahçede koştu.",
+"adim": [
+{
+"kim": [
+"o"
+],
+"yap": "dus"
+},
+{
+"kim": [
+"n"
+],
+"yap": "kos"
+}
+]
+},
+{
+"not": "Yağmur sırada beklerken bir çocuk önüne geçti. Yağmur \"sıra benim\" dedi.",
+"adim": [
+{
+"kim": [
+"y"
+],
+"yap": "bekle"
+},
+{
+"kim": [
+"y"
+],
+"yap": "soyle"
+}
+]
+},
+{
+"not": "Poyraz tahtaya geldi ben çizeceğim diye.",
+"adim": [
+{
+"kim": [
+"p"
+],
+"yap": "yuru"
+},
+{
+"kim": [
+"p"
+],
+"yap": "soyle"
+}
+]
+},
+{
+"not": "Deniz hangi kuklanın önce zıplayıp sonra uyuyacağını söyledi.",
+"adim": [
+{
+"kim": [
+"d"
+],
+"yap": "soyle"
+}
+]
+},
+{
+"not": "Toprak kardeşinin boyaya dokunmasına izin vermedi.",
+"adim": [
+{
+"kim": [
+"t"
+],
+"yap": "?"
+}
+]
+},
+{
+"not": "Nehir düşüncesini dile getirdi, sonra kitabını yerine getirdi.",
+"adim": [
+{
+"kim": [
+"n"
+],
+"yap": "soyle"
+},
+{
+"kim": [
+"n"
+],
+"yap": "?"
+}
+]
+},
+{
+"not": "Biz şarkıyı bitirdikten sonra Güneş sırasına geçti.",
+"adim": [
+{
+"kim": [
+"g"
+],
+"yap": "siraya"
+}
+]
+},
+{
+"not": "Bulut resim yapmak istedi ama kalem bulamadı.",
+"adim": []
+},
+{
+"not": "Defne parmak boyasını bana getirdiğinde gülümsedi.",
+"adim": [
+{
+"kim": [
+"f"
+],
+"yap": "getir",
+"kime": "o"
+},
+{
+"kim": [
+"f"
+],
+"yap": "gul"
+}
+]
+},
+{
+"not": "Yağmur \"sen dur\" deyip arkadaşını itti; arkadaşı ağladı.",
+"adim": [
+{
+"kim": [
+"y"
+],
+"yap": "soyle"
+},
+{
+"kim": [
+"y"
+],
+"yap": "it"
+}
+]
+},
+{
+"not": "Kız arkadaşına sarılan Poyraz güldü.",
+"adim": [
+{
+"kim": [
+"p"
+],
+"yap": "gul"
+}
+]
+},
+{
+"not": "Deniz oyuncağını kimseye vermez, paylaşmak istemez.",
+"adim": [
+{
+"kim": [
+"d"
+],
+"yap": "vermez"
+},
+{
+"kim": [
+"d"
+],
+"yap": "vermez"
+}
+]
+},
+{
+"not": "Bir erkek çocuk Toprak'ın yanına geldi, birlikte topu yuvarladılar.",
+"adim": [
+{
+"kim": [
+"t"
+],
+"yap": "yuvarla"
+}
+]
+},
+{
+"not": "Nehir bu mavi değil dedi, arkadaşına gösterdi.",
+"adim": [
+{
+"kim": [
+"n"
+],
+"yap": "soyle"
+},
+{
+"kim": [
+"n"
+],
+"yap": "goster"
+}
+]
+},
+{
+"not": "Güneş çoğu gün çok aceleci ama bugün kekin soğumasını bekledi.",
+"adim": [
+{
+"kim": [
+"g"
+],
+"yap": "bekle"
+}
+]
+},
+{
+"not": "Poyraz masalı duyunca sakinleşti ve oturdu.",
+"adim": [
+{
+"kim": [
+"p"
+],
+"yap": "otur"
+}
+]
+},
+{
+"not": "Defne ona gelip oturacağını söyledi.",
+"adim": [
+{
+"kim": [
+"f"
+],
+"yap": "soyle"
+}
+]
+}
+]

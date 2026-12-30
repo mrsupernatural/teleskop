@@ -7,7 +7,7 @@ Okul öncesi öğretmeninin kısa gözlem notunu canlandıran ve etkileşimli bi
 1. **Sınıfım.** Öğretmen takma adları ve simgeleri girer. Figürler rastgele dağıtılır, çocuğun görünüşü sorulmaz.
 2. **Not yaz.** Gün içinde kısa not: kim, nerede, hangi etkinlik, desteğe ihtiyacı var mıydı. Kaydet ve geç.
 3. **Bu ay.** Notlar günlere dizili durur, kimin için not olmadığı görünür. Öğretmen en çok üç an seçer.
-4. Araç yorum sözlerini ayırır, en çok üç kısa soru sorar. Öğretmen kaydı okur ve onaylar.
+4. Araç nottan okuduğu hareketleri gösterir, yorum sözlerini ayırır, emin olmadığını sorar. Öğretmen düzeltir, yorumunu yazar ve onaylar.
 5. **Panolar.** Seçilen anlar pano olur: bir çocuğun birkaç anı ya da bir etkinlikte birkaç çocuk. Fotoğrafa dokununca sahne fotoğrafın içinde oynar. Her hareket nottaki bir söze bağlıdır.
 6. **Detaylı çıktılar.** Ay sonu metni, aile notu, EBA açıklaması, kodlar, rapor taslağı, portfolyo sayfası, video ve sınıf haritası.
 
@@ -20,7 +20,7 @@ npm install
 npm run build
 ```
 
-`dist/index.html` tek başına açılan tam sayfadır. İnternet istemez, hazır örneklerle çalışır. Kendi notunu yazma kısmı şimdilik yalnızca Claude içindeki sürümde açık.
+`dist/index.html` tek başına açılan tam sayfadır. İnternet istemez. Öğretmenin notunu sayfanın içindeki kurallar okur (`src/cozumle.js`, `src/yerel.js`), yapay zekâ gerekmez. Claude içinde açılınca bir not isteğe bağlı olarak Claude ile de hazırlanabilir.
 
 ## Klasörler
 
@@ -30,7 +30,8 @@ npm run build
 | `src/director.js`, `src/act.js` | Sahneyi kuran yönetmen ve hareketler |
 | `src/doll.js`, `src/room.js`, `src/garden.js`, `src/props.js` | Figürler, sınıf, bahçe, eşyalar |
 | `src/duvar.js`, `src/pano.css` | Etkileşimli pano |
-| `src/zeka.js` | Yapay zekâya giden istekler |
+| `src/cozumle.js`, `src/yerel.js` | Notu yapay zekâsız okuyan kurallar, sorular, kayıt ve metin taslakları |
+| `src/zeka.js` | İsteğe bağlı: Claude'a giden istekler |
 | `src/kural.js` | Ad gizleme, alıntı denetimi |
 | `src/kodlar.json`, `src/kodlaryas.json` | MEB 2026 programının kodları: 60-72 ay ve ortak bileşenler, 36-48 ve 48-60 ay alan kodları |
 | `src/cast.js` | Örnek sınıf, figürler, simgeler |
@@ -46,7 +47,7 @@ npm run build
 npm run kontrol
 ```
 
-Örneklerdeki her sözün notta geçtiğini, her kodun listede olduğunu denetler.
+Örneklerdeki her sözün notta geçtiğini, her kodun listede olduğunu, 400 uydurma nottan çıkan kayıtlarda notta olmayan bir şey bulunmadığını denetler. Kuralların başarısını `node testler/kural_olc.mjs calisma`, figürlerin iç içe geçip geçmediğini `python3 testler/mesafe.py` ölçer.
 
 ## Gizlilik
 

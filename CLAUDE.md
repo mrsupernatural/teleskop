@@ -13,4 +13,6 @@
 - Öğretmenden çocuğun görünüşü istenmez. Figür rastgele dağıtılır, gözlük ve işitme cihazı gibi özellikler rastgele figürlere konmaz.
 - "Desteğe ihtiyacı vardı" bilgisi panoya, indirilen dosyaya ve aile metinlerine girmez.
 - Kodlar ekranda kısa hâliyle görünür (SDB2.1, D4.1, OB4), ayrıntı altında durur.
+- Notu varsayılan olarak sayfanın içindeki kurallar okur, Claude isteğe bağlıdır. Kural değişirse `node testler/kural_olc.mjs calisma` ile ölç. Sınav notlarında (`notlar_sinav*.json`) ilk ölçümden sonra çıkan sayı gerçek başarı sayılmaz.
+- Kuralların okuyamadığı hareket uydurulmaz, öğretmene sorulur. Notta adı geçmeyen nesne sahneye konmaz.
 - Kendi sınıfın verisi yalnızca tarayıcıda durur. Saklama değişirse `python3 testler/sinifim.py` çalıştır.

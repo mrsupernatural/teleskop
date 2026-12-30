@@ -1,0 +1,14 @@
+/* yapay zekâsız çözümlemeyi ölçer. node testler/kural_olc.mjs calisma|sinav [-v] */
+import fs from 'fs';import {cozumle} from '../src/cozumle.js';
+const AD={y:['yagmur','Yağmur'],d:['deniz','Deniz'],g:['gunes','Güneş'],n:['nehir','Nehir'],t:['toprak','Toprak'],b:['bulut','Bulut'],f:['defne','Defne'],p:['poyraz','Poyraz']},L=Object.entries(AD).map(([k,[id,ad]])=>({id,ad})),id=k=>k=='o'?'ogretmen':AD[k][0];
+const g=process.argv[2]||'calisma',V=process.argv[3]=='-v',D=JSON.parse(fs.readFileSync(new URL(`./notlar_${g}.json`,import.meta.url)));
+const YALIN=process.argv.includes('--harfsiz'),yalin=s=>[...s].map(c=>({ı:'i',İ:'I',ğ:'g',Ğ:'G',ş:'s',Ş:'S',ç:'c',Ç:'C',ö:'o',Ö:'O',ü:'u',Ü:'U'})[c]||c).join('');
+const c={hareket:0,dogru:0,sordu:0,kacti:0,yanlis:0,yanlisKim:0,bilinmez:0,bilinmezSordu:0,bilinmezSustu:0,gereksiz:0,tahmin:0,kimeVar:0,kimeDogru:0,tamNot:0,sessizHata:0};
+for(const x of D){const B=x.adim.map(s=>({...s,kim:s.kim.map(id),kime:s.kime&&id(s.kime)})),{adim:P0}=cozumle(YALIN?yalin(x.not):x.not,L),P=P0.filter(s=>!s.dis).map(s=>s.kime=='baska'?{...s,kime:undefined}:s);
+ const kimO=(a,b)=>!a.kim.length||!b.kim.length&&b.yap=='yikilir'||a.kim.some(k=>b.kim.includes(k)),es=(a,b)=>a.yap==b.yap?(kimO(a,b)?3:1.2):b.yap=='?'?1:0;
+ const m=B.length,n=P.length,M=Array.from({length:m+1},()=>Array(n+1).fill(0));for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const e=es(B[i-1],P[j-1]);M[i][j]=Math.max(M[i-1][j],M[i][j-1],e?M[i-1][j-1]+e:0)}
+ const E=new Map(),J=new Set();for(let i=m,j=n;i&&j;){const e=es(B[i-1],P[j-1]);if(e&&Math.abs(M[i][j]-(M[i-1][j-1]+e))<1e-6){E.set(i-1,j-1);J.add(j-1);i--;j--}else if(M[i-1][j]>=M[i][j-1])i--;else j--}
+ let kotu=0,ek=0;B.forEach((b,i)=>{const p=E.has(i)?P[E.get(i)]:null;if(b.yap=='?'){c.bilinmez++;p?c.bilinmezSordu++:c.bilinmezSustu++;if(!p)ek=1;return}c.hareket++;if(!p){c.kacti++;ek=1}else if(p.yap=='?')c.sordu++;else if(!kimO(b,p)){c.yanlisKim++;kotu=1}else{c.dogru++;if(b.kime){c.kimeVar++;if(b.kime==p.kime)c.kimeDogru++;else ek=1}}});
+ P.forEach((p,j)=>{if(p.yap!='?')c.tahmin++;if(J.has(j))return;if(p.yap=='?')c.gereksiz++;else{c.yanlis++;kotu=1}});if(!kotu&&!ek)c.tamNot++;if(kotu)c.sessizHata++;
+ if(V&&(kotu||ek))console.log((kotu?'YANLIŞ ':'eksik  ')+x.not+'\n    beklenen '+B.map(s=>s.kim.join('+')+' '+s.yap+(s.kime?'>'+s.kime:'')).join('; ')+'\n    bulunan  '+P.map(s=>s.kim.join('+')+' '+s.yap+(s.kime?'>'+s.kime:'')).join('; '))}
+const y=(a,b)=>(100*a/b).toFixed(1)+'%';console.log(g,D.length,'not',JSON.stringify(c));console.log('doğru bulunan hareket',y(c.dogru,c.hareket),'| sordu',y(c.sordu,c.hareket),'| sessizce kaçırdı',y(c.kacti,c.hareket),'| kişi yanlış',y(c.yanlisKim,c.hareket),'\nuyarısız yanlış hareket (gösterilenler içinde)',y(c.yanlis+c.yanlisKim,c.tahmin),'| listede olmayan harekette sordu',y(c.bilinmezSordu,c.bilinmez),'| kime doğru',y(c.kimeDogru,c.kimeVar),'| gereksiz soru',c.gereksiz,'| kusursuz not',y(c.tamNot,D.length));

@@ -1,10 +1,10 @@
 /* rules that are checked by code, whoever wrote the text */
-import {KOD,kod,yasAd} from './veri.js';import {KIDS,ORNEKSINIF} from './cast.js';
+import {KOD,kod,yasAd} from './veri.js';import {KIDS,ORNEKSINIF} from './cast.js';import {adKur,adBul,ku} from './cozumle.js';
 export const kucuk=s=>String(s||'').toLocaleLowerCase('tr');
 export const nz=s=>kucuk(s).replace(/[^\p{L}\p{N}\s]/gu,'').replace(/\s+/g,' ').trim();
 const kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 /* where a phrase stands in a text, whatever the capitals and commas */
-export const bul=(metin,parca)=>{const w=nz(parca).split(' ').filter(Boolean);if(!w.length)return null;const m=new RegExp(w.map(kac).join('[^\\p{L}\\p{N}]+'),'u').exec(kucuk(metin));return m?[m.index,m.index+m[0].length]:null};
+export const bul=(metin,parca)=>{const w=nz(parca).split(' ').filter(Boolean);if(!w.length)return null;const m=new RegExp(w.map(x=>[...x].map(kac).join('[’\'´`]?')).join('[^\\p{L}\\p{N}]+'),'u').exec(kucuk(metin));return m?[m.index,m.index+m[0].length]:null};
 export const cevap=q=>q.c?q.c.join(', '):q.yaz||'';
 export const tumu=o=>[o.not,...o.sorular.map(cevap)].join(' | ');
 export const tirnak=s=>[...String(s||'').matchAll(/“([^”]+)”/g)].map(m=>m[1]);
@@ -17,24 +17,40 @@ const SONEK="(?:[’']?(?:y?l[ae]|n?[dt][ae]n?|n?[ıiuü]n|[yn]?[ıiuüae]|s[ıi
 const buyut=s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);
 const TAKASI=Object.fromEntries(ORNEKSINIF.map(k=>[k.id,k.ad]));
 /* who the note names, in the order of the note: the first one is the child the record belongs to */
-export const kimler=t=>KIDS.map(k=>[k.id,kucuk(t).search(new RegExp('(?<!\\p{L})'+kucuk(k.ad)+SONEK,'u'))]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+/* a name is found with its endings, softened (toprağa) or typed without Turkish letters (gunes) */
+const KEL=/\p{L}+(?:[’']\p{L}+)?/gu,adi=(w,ids)=>adBul(ku(w),adKur(ids?KIDS.filter(k=>ids.includes(k.id)):KIDS),w.toLocaleLowerCase('tr'));
+export const kimler=t=>[...new Set([...String(t).matchAll(KEL)].map(m=>adi(m[0])?.id).filter(Boolean))];
 export const maske=(ids,t)=>{const m={},var_=new Set(KIDS.map(k=>kucuk(k.ad)));for(const id of ids){const ad=KIDS.find(k=>k.id==id)?.ad;if(!ad)continue;const L=TAKMA[id]&&buyut(kucuk(ad))==TAKASI[id]?TAKMA[id]:[...benzer(ad),...Object.values(HAVUZ).flat()];m[id]=L.find(x=>!kucuk(t).includes(kucuk(x))&&!var_.has(kucuk(x))&&!Object.values(m).includes(x))||L[0]}return m};
 const degis=(s,a,b)=>[[a,b],[kucuk(a),kucuk(b)],[a.toLocaleUpperCase('tr'),b.toLocaleUpperCase('tr')]].reduce((t,[x,y])=>t.replace(new RegExp('(?<!\\p{L})'+x,'gu'),y),s);
-export const gizle=(s,m)=>Object.entries(m).reduce((t,[id,y])=>degis(t,KIDS.find(k=>k.id==id).ad,y),String(s));
+export const gizle=(s,m)=>{const ids=Object.keys(m);return String(s).replace(KEL,w=>{const a=adi(w,ids);if(!a)return w;const u=KIDS.find(k=>k.id==a.id).ad.split(' ')[0].length,y=m[a.id];return(/^\p{Lu}/u.test(w)?y:kucuk(y))+w.slice(u)})};
 export const ac=(v,m)=>typeof v=='string'?Object.entries(m).reduce((t,[id,y])=>degis(t,y,KIDS.find(k=>k.id==id).ad),v):Array.isArray(v)?v.map(x=>ac(x,m)):v&&typeof v=='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,ac(x,m)])):v;
 /* the wall sheet carries no names: words that are a child's name are left out of the captions */
-export const adVar=s=>KIDS.some(k=>new RegExp('(?<!\\p{L})'+kucuk(k.ad)+SONEK,'u').test(kucuk(s)));
+export const adVar=s=>[...String(s).matchAll(KEL)].some(m=>adi(m[0]));
 export const adsiz=s=>{const w=String(s).split(/\s+/).filter(x=>!adVar(x));return w.join(' ')||String(s)};
 /* a child's words when they hold a name: the name becomes three dots */
-export const noktali=s=>String(s||'').replace(new RegExp('(?<!\\p{L})(?:'+KIDS.map(k=>k.ad+'|'+kucuk(k.ad)).join('|')+')(?:[’\']?\\p{L}{0,4})(?!\\p{L})','gu'),'…');
+export const noktali=s=>String(s||'').replace(KEL,w=>adi(w)?'…':w);
 /* a phrase from the note as a caption: no name, a capital, an apostrophe after a number */
 export const altyazi=s=>buyut(adsiz(s)).replace(/(\d) (y?[ea]|[dt][ea]n?|[ıiuü]|n[ıiuü]n)(?!\p{L})/gu,'$1’$2');
 /* the same sentence without names, with the Turkish endings kept: "Deniz’in kulesi" becomes "bir arkadaşımızın kulesi".
    yer: 'pano' (the wall), 'eba' (the child's own file) or 'aile' (the child's name stays, friends lose theirs) */
 const EK=[[/^n?[ıiuü]n$/,1],[/^[yn]?[ıiuü]$/,2],[/^[yn]?[ae]$/,3],[/^n?[dt][ae]n$/,4],[/^n?[dt][ae]$/,5],[/^y?l[ae]$/,6]],
  BIZ=['bir arkadaşımız','bir arkadaşımızın','bir arkadaşımızı','bir arkadaşımıza','bir arkadaşımızdan','bir arkadaşımızda','bir arkadaşımızla'],O=['','onun','onu','ona','ondan','onda','onunla'],ARK=['bir arkadaşı','bir arkadaşının','bir arkadaşını','bir arkadaşına','bir arkadaşından','bir arkadaşında','bir arkadaşıyla'];
-export const adsizla=(s,ana,yer='pano')=>{const gor=[];let t=String(s||'').replace(new RegExp('(?<!\\p{L})('+KIDS.map(k=>k.ad).join('|')+')(?:[’\']([\\p{L}]+))?(?!\\p{L})','gu'),(m,ad,ek)=>{const id=KIDS.find(k=>k.ad==ad).id,j=ek?(EK.find(([r])=>r.test(ek))||[0,0])[1]:0;if(yer=='aile')return id==ana?m:ARK[j];if(yer=='eba')return id==ana?O[j]:ARK[j];const i=gor.indexOf(id);if(i>=0)return gor.length>1?BIZ[j].replace('bir',i?'öbür':'ilk'):O[j];gor.push(id);return(gor.length>1?'başka ':'')+BIZ[j]});
- return t.replace(/\s+/g,' ').replace(/ ([.,!?…])/g,'$1').trim().replace(/(^|[.!?…] +)(\p{Ll})/gu,(m,a,b)=>a+b.toLocaleUpperCase('tr'))};
+export const adsizla=(s,ana,yer='pano')=>{const gor=[];let t=String(s||'').replace(KEL,m=>{const A=/^\p{Lu}/u.test(m)&&adi(m);if(!A)return m;const id=A.id,ek=m.slice(KIDS.find(k=>k.id==id).ad.split(' ')[0].length).replace(/^[’']/,''),j=ek?(EK.find(([r])=>r.test(ek))||[0,0])[1]:0;if(yer=='aile')return id==ana?m:ARK[j];if(yer=='eba')return id==ana?O[j]:ARK[j];const i=gor.indexOf(id);if(i>=0)return gor.length>1?BIZ[j].replace('bir',i?'öbür':'ilk'):O[j];gor.push(id);return(gor.length>1?'başka ':'')+BIZ[j]});
+ t=t.replace(/(^|[.!?…] +)(?:ile|ve) bir arkadaşı(?!\p{L})/gu,'$1bir arkadaşıyla');return t.replace(/\s+/g,' ').replace(/ ([.,!?…])/g,'$1').trim().replace(/(^|[.!?…] +)(\p{Ll})/gu,(m,a,b)=>a+b.toLocaleUpperCase('tr'))};
+/* a record read in one breath: the same child is not named again at the head of the next sentence */
+export const akici=L=>{let once=null;return L.map(x=>{const w=/^\p{L}+/u.exec(x)?.[0],a=w&&KIDS.find(k=>k.ad.split(' ')[0]==w&&!/^[’']/.test(x.slice(w.length)))?.id;if(!a){once=/^[“\p{L}]/u.test(x)?once:null;return x}const ayni=a==once;once=a;const k=x.slice(w.length+1);return ayni?k.charAt(0).toLocaleUpperCase('tr')+k.slice(1):x})};
+/* a name that is not on the class list may be a real one. Names that are also everyday words are left out of the list */
+const GERCEK='ahmet mehmet mustafa ali hasan hüseyin ibrahim ismail yusuf ömer osman murat emre burak kerem eymen miraç alparslan göktuğ hamza emir berat kaan arda mert doruk çağan yiğit batuhan furkan enes talha ayşe fatma emine hatice zeynep elif zehra meryem azra ecrin miray asel asya defne lina beren buse selin melis ceren irem esra büşra merve kübra betül hira hiranur ebrar ecem alya'.split(' '),GA=adKur(GERCEK.filter(a=>a.length>4).map(ad=>({id:ad,ad}))),GK=new Set(GERCEK),BUYUK=/^(Ata|Türk|Cumhuriyet|Allah|Bayram|Ramazan|Kurban|Pazartesi|Salı|Çarşamba|Perşembe|Cuma|Cumartesi|Pazar|Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık|Ankara|İstanbul|İzmir|Öğretmen|Ben|Bana|Sonra|EBA|TYMM|MEB)/u;
+export const yabanciAd=t=>{const m=String(t),R=[...m.matchAll(KEL)].filter(x=>{if(adi(x[0]))return false;const kok=kucuk(x[0]).split(/[’']/)[0],bas=!x.index||/[.!?:“"”|\n]\s*$/.test(m.slice(0,x.index)),ek=/[’']/.test(x[0]);if(BUYUK.test(x[0]))return false;const on=/^\p{Lu}\p{Ll}/u.test(x[0]);return on&&(!bas||ek)||GK.has(kok)||!!adBul(ku(x[0]),GA,kucuk(x[0]))});return R[0]?R[0][0].split(/[’']/)[0]:''};
+/* ğ never starts a word or follows a consonant in Turkish: "ğeçti" and "ilğili" are a slip of the keyboard, so they are put right without asking */
+export const duzYazi=s=>String(s).replace(/(^|[^\p{L}])([ğĞ])/gu,(m,a,b)=>a+(b=='ğ'?'g':'G')).replace(/([bcçdfghjklmnprsştvyz])ğ/giu,'$1g');
+/* typed in a hurry: "cocuk", "yanlıs", "yerıne". The page only offers the repair, the teacher decides. Words inside quotation marks stay as the child said them */
+const KOKLER='çocuk çocuğ arkadaş öğretmen öğrenc yanlış çiçek çiçeğ görev gördü götür göster söyle geçti geçiy geçir geçme çizdi çiziy çizgi çizim çizme çizer çıktı çıkar çıkıy çalış çağır yapıştır karıştı yarıştı koştu koşar koşuy koşma koşup düştü düşür düşün sıra sınıf kapı bırak değil ağla ağlıy güldü gülüm büyük küçük küçüğ ısrar başka başla paylaş yardım oyuncağ kâğıt kâğıd bahçe köprü boncuğ önüne önünde yanına yanınd arkasın üstün altına altınd içine içind kaldır yıkıl topladı bugün hazırla anlattı sakladı fırça fırlat açtı açıy uçak yürüd yürüy şarkı'.split(' ').map(k=>[ku(k),k]).sort((a,b)=>b[0].length-a[0].length),
+ TAM={icin:'için',cunku:'çünkü',simdi:'şimdi',once:'önce',cok:'çok',hic:'hiç',dort:'dört',gun:'gün',ogle:'öğle',sorna:'sonra',herkez:'herkes',yanliz:'yalnız',yalnis:'yanlış',birsey:'bir şey',hicbirsey:'hiçbir şey',hersey:'her şey'},UN={a:'ı',ı:'ı',e:'i',i:'i',o:'u',u:'u',ö:'ü',ü:'ü',â:'ı'};
+/* the letters after a known beginning follow vowel harmony; "-ki" never changes */
+const kuyrukla=(bas,son)=>{let v=[...bas].reverse().find(c=>UN[c])||'a',s='';for(let i=0;i<son.length;i++){const c=son[i];if(/[ıiuü]/.test(c)&&!(son[i-1]=='k'&&/[dt][ae]$/.test(son.slice(0,i-1)))){s+=UN[v];v=UN[v]}else{s+=c;if(UN[c])v=c}}return s.replace(/([dt][ıiuü])g(?=[ıiuüae])/g,'$1ğ').replace(/m([ıiuü])s(?!\p{L}*[ıiuü]n)/gu,'m$1ş')};
+export const yazimOner=m=>{const L=[],t=String(m).replace(/[“"”][^“"”]*[“"”]/g,x=>' '.repeat(x.length));for(const[w]of t.matchAll(/\p{L}+/gu)){if(adi(w)||L.some(x=>x[0]==w))continue;const k=kucuk(w),f=ku(k);let d=k;if(TAM[f])d=TAM[f];else{const b=KOKLER.find(q=>f.startsWith(q[0]));if(b)d=b[1]+kuyrukla(b[1],k.slice(b[1].length));else while(d!=(d=d.replace(/([ei][^aıoueiöü]*)ı/g,'$1i')));}if(d!=k&&!/â|^kağı/.test(k))L.push([w,/^\p{Lu}/u.test(w)?d.charAt(0).toLocaleUpperCase('tr')+d.slice(1):d])}return L};
+export const yazimUygula=(m,L)=>String(m).split(/([“"”][^“"”]*[“"”])/).map((p,i)=>i%2?p:p.replace(/\p{L}+/gu,w=>L.find(x=>x[0]==w)?.[1]??w)).join('');
 const YARGI=/yaramaz|şımar|tembel|hiperaktif|dikkat eksikli|otizm|otistik|saldırgan|problemli|zeki|çok başarılı|geri kal|gelişim geri|normal değil|uslu|akıllı|tatlıydı|kalplidir|yardımsever/;
 export const denetle=o=>{const t=tumu(o),n=nz(t),L=[],ek=(ok,m)=>L.push([ok,m]);const q=o.gorulen.flatMap(tirnak);
  ek(q.every(x=>n.includes(nz(x))),q.length?'Tırnak içindeki söz sizin yazdığınız söz.':'Kayıtta tırnaklı söz yok, çünkü siz yazmadınız.');
