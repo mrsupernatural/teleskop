@@ -27,7 +27,7 @@ const adan=s=>{const k=KIDS.find(k=>k.ad==String(s||'').trim());return k?k.id:/�
 const adimSuz=(L,o,red=()=>{})=>{const T=[o.not,...o.sorular.map(cevap)].join(' | '),n=nz(T);return dizi(L).filter(x=>x&&typeof x=='object').map(x=>({...x,kim:adan(x.kim)||o.cocuk,kime:x.kime?adan(x.kime)||x.kime:undefined,alinti:String(x.alinti||''),satir:Math.max(0,Math.min(o.gorulen.length-1,+x.satir||0)),n:x.n?Math.max(1,Math.min(10,+x.n||1)):undefined})).filter(x=>{const ok=DO[x.yap]&&bul(T,x.alinti)&&(!x.soz||n.includes(nz(x.soz)));ok||red();return ok})};
 const ALANLAR='Parantezdeki alanları "kime","neyi","nesne","n","soz","nasil","renkler","sonuc","resim","sayilar" adlarıyla ver. "resim" şunlardan biri: agac, cicek, ev, gunes, insan, aile, araba, hayvan, gokkusagi, kalp, karalama.';
 /* the teacher says in one sentence what really happened; only that movement changes */
-export const duzeltAI=async(ask,o,i,soz,signal)=>{const ids=o.ids||[...new Set([o.cocuk,...o.sahne.kisiler.map(k=>k.id||k)])].filter(x=>x!='ogretmen'),m=maske(ids,[o.not,soz].join(' ')),ad=x=>x=='ogretmen'?'Öğretmen':m[x]||x;
+export const duzeltAI=async(ask,o,i,soz,signal)=>{const ids=o.ids||[...new Set([o.cocuk,...o.sahne.kisiler.map(k=>k.id||k)])].filter(x=>x!='ogretmen'&&x!='arkadas'),m=maske(ids,[o.not,soz].join(' ')),ad=x=>x=='ogretmen'?'Öğretmen':x=='arkadas'?'Arkadaşı':m[x]||x;
  const goster=s=>JSON.stringify({kim:ad(s.kim),yap:s.yap,...(s.kime?{kime:ad(s.kime)}:{}),...(s.nesne?{nesne:s.nesne}:{}),...(s.n?{n:s.n}:{}),...(s.soz?{soz:gizle(s.soz,m)}:{}),alinti:gizle(s.alinti,m),satir:s.satir});
  const r=await ask.json(`Öğretmen, gözlem notundan hazırlanan kısa 3B canlandırmada bir hareketin yanlış olduğunu söylüyor. Yalnızca o hareketi düzelt.
 ${KURAL}

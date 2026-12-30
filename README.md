@@ -47,7 +47,7 @@ npm run build
 npm run kontrol
 ```
 
-Örneklerdeki her sözün notta geçtiğini, her kodun listede olduğunu, 400 uydurma nottan çıkan kayıtlarda notta olmayan bir şey bulunmadığını denetler. Kuralların başarısını `node testler/kural_olc.mjs calisma` ölçer.
+Örneklerdeki her sözün notta geçtiğini, her kodun listede olduğunu, 400 uydurma nottan çıkan kayıtlarda notta olmayan bir şey bulunmadığını denetler. Kuralların başarısını `node testler/kural_olc.mjs calisma`, figürlerin iç içe geçip geçmediğini `python3 testler/mesafe.py` ölçer.
 
 ## Gizlilik
 
